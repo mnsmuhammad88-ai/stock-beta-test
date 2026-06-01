@@ -1,0 +1,4093 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockMaster Pro — ইনভেন্টরি ম্যানেজমেন্ট</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Anek+Bangla:wght@400;500;600;700;800&family=Baloo+Da+2:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --primary: #E8380D;
+    --primary-dark: #C42D09;
+    --primary-light: #FF5733;
+    --secondary: #1A1A2E;
+    --accent: #F5A623;
+    --success: #27AE60;
+    --danger: #E74C3C;
+    --warning: #F39C12;
+    --info: #2980B9;
+    --bg: #F0F2F5;
+    --white: #FFFFFF;
+    --card: #FFFFFF;
+    --border: #E1E5EA;
+    --text: #2C3E50;
+    --text-muted: #7F8C8D;
+    --sidebar-bg: #1A1A2E;
+    --sidebar-text: #BDC3C7;
+    --sidebar-hover: rgba(255,255,255,0.06);
+    --sidebar-border: rgba(255,255,255,0.08);
+    --sidebar-label: rgba(255,255,255,0.25);
+    --sidebar-user-bg: rgba(255,255,255,0.05);
+    --sidebar-logout: rgba(255,255,255,0.4);
+    --thead-bg: #F8F9FB;
+    --tr-hover: #FAFBFC;
+    --modal-footer-bg: #FAFBFC;
+    --matrix-bg: #FAFBFC;
+    --ai-input-bg: #FAFBFC;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  /* ===== LIGHT THEME (default) ===== */
+  [data-theme="light"] {
+    --primary: #E8380D;
+    --primary-dark: #C42D09;
+    --primary-light: #FF5733;
+    --secondary: #1A1A2E;
+    --accent: #F5A623;
+    --success: #27AE60;
+    --danger: #E74C3C;
+    --warning: #F39C12;
+    --info: #2980B9;
+    --bg: #F0F2F5;
+    --white: #FFFFFF;
+    --card: #FFFFFF;
+    --border: #E1E5EA;
+    --text: #2C3E50;
+    --text-muted: #7F8C8D;
+    --sidebar-bg: #1A1A2E;
+    --sidebar-text: #BDC3C7;
+    --sidebar-hover: rgba(255,255,255,0.06);
+    --sidebar-border: rgba(255,255,255,0.08);
+    --sidebar-label: rgba(255,255,255,0.25);
+    --sidebar-user-bg: rgba(255,255,255,0.05);
+    --sidebar-logout: rgba(255,255,255,0.4);
+    --thead-bg: #F8F9FB;
+    --tr-hover: #FAFBFC;
+    --modal-footer-bg: #FAFBFC;
+    --matrix-bg: #FAFBFC;
+    --ai-input-bg: #FAFBFC;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+  }
+
+  /* ===== DARK THEME ===== */
+  [data-theme="dark"] {
+    --primary: #E8380D;
+    --primary-dark: #C42D09;
+    --primary-light: #FF5733;
+    --secondary: #0D0D0D;
+    --accent: #F5A623;
+    --success: #2ECC71;
+    --danger: #E74C3C;
+    --warning: #F39C12;
+    --info: #3498DB;
+    --bg: #0F0F0F;
+    --white: #1A1A1A;
+    --card: #1E1E1E;
+    --border: #2C2C2C;
+    --text: #E8E8E8;
+    --text-muted: #888888;
+    --sidebar-bg: #111111;
+    --sidebar-text: #AAAAAA;
+    --sidebar-hover: rgba(255,255,255,0.06);
+    --sidebar-border: rgba(255,255,255,0.07);
+    --sidebar-label: rgba(255,255,255,0.2);
+    --sidebar-user-bg: rgba(255,255,255,0.04);
+    --sidebar-logout: rgba(255,255,255,0.3);
+    --thead-bg: #252525;
+    --tr-hover: #242424;
+    --modal-footer-bg: #252525;
+    --matrix-bg: #252525;
+    --ai-input-bg: #252525;
+    --shadow: 0 2px 12px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.6);
+  }
+
+  /* ===== NAVY BLUE THEME ===== */
+  [data-theme="navy"] {
+    --primary: #E8380D;
+    --primary-dark: #C42D09;
+    --primary-light: #FF5733;
+    --secondary: #0A1628;
+    --accent: #F5A623;
+    --success: #27AE60;
+    --danger: #E74C3C;
+    --warning: #F39C12;
+    --info: #5DADE2;
+    --bg: #0D1F3C;
+    --white: #132545;
+    --card: #172B50;
+    --border: #1E3A6E;
+    --text: #D6E4F0;
+    --text-muted: #7FA8C9;
+    --sidebar-bg: #0A1628;
+    --sidebar-text: #A8C8E8;
+    --sidebar-hover: rgba(255,255,255,0.07);
+    --sidebar-border: rgba(255,255,255,0.08);
+    --sidebar-label: rgba(168,200,232,0.3);
+    --sidebar-user-bg: rgba(255,255,255,0.05);
+    --sidebar-logout: rgba(168,200,232,0.4);
+    --thead-bg: #0D1F3C;
+    --tr-hover: #1A3055;
+    --modal-footer-bg: #0D1F3C;
+    --matrix-bg: #0D1F3C;
+    --ai-input-bg: #0D1F3C;
+    --shadow: 0 2px 12px rgba(0,0,0,0.3);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.5);
+  }
+
+  /* ===== OLED THEME ===== */
+  [data-theme="oled"] {
+    --primary: #E8380D;
+    --primary-dark: #C42D09;
+    --primary-light: #FF5733;
+    --secondary: #000000;
+    --accent: #F5A623;
+    --success: #00E676;
+    --danger: #FF5252;
+    --warning: #FFD740;
+    --info: #40C4FF;
+    --bg: #000000;
+    --white: #0A0A0A;
+    --card: #0D0D0D;
+    --border: #1A1A1A;
+    --text: #F5F5F5;
+    --text-muted: #6B6B6B;
+    --sidebar-bg: #000000;
+    --sidebar-text: #999999;
+    --sidebar-hover: rgba(255,255,255,0.05);
+    --sidebar-border: rgba(255,255,255,0.06);
+    --sidebar-label: rgba(255,255,255,0.18);
+    --sidebar-user-bg: rgba(255,255,255,0.03);
+    --sidebar-logout: rgba(255,255,255,0.25);
+    --thead-bg: #0D0D0D;
+    --tr-hover: #111111;
+    --modal-footer-bg: #0D0D0D;
+    --matrix-bg: #0D0D0D;
+    --ai-input-bg: #0D0D0D;
+    --shadow: 0 2px 12px rgba(0,0,0,0.8);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.9);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Hind Siliguri', 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ===== LOGIN PAGE ===== */
+  #loginPage {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #loginPage::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,56,13,0.15) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    border-radius: 50%;
+  }
+
+  #loginPage::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(232,56,13,0.1) 0%, transparent 70%);
+    bottom: -50px; left: -50px;
+    border-radius: 50%;
+  }
+
+  .login-box {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 48px 40px;
+    width: 420px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+    animation: slideUp 0.6s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .login-logo {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .login-logo .logo-icon {
+    width: 64px; height: 64px;
+    background: var(--primary);
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    font-size: 28px;
+    color: white;
+    box-shadow: 0 8px 24px rgba(232,56,13,0.4);
+  }
+
+  .login-logo h1 {
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .login-logo p {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  .login-form .form-group {
+    margin-bottom: 18px;
+  }
+
+  .login-form label {
+    display: block;
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .login-form input {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius-sm);
+    color: white;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s;
+  }
+
+  .login-form input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 0 0 3px rgba(232,56,13,0.2);
+  }
+
+  .login-form input::placeholder { color: rgba(255,255,255,0.3); }
+
+  .btn-login {
+    width: 100%;
+    padding: 13px;
+    background: var(--primary);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.3s;
+    margin-top: 8px;
+    box-shadow: 0 4px 15px rgba(232,56,13,0.4);
+  }
+
+  .btn-login:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(232,56,13,0.5);
+  }
+
+  .login-error {
+    color: #FF6B6B;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 10px;
+    display: none;
+  }
+
+  .demo-hint {
+    text-align: center;
+    margin-top: 20px;
+    padding: 12px;
+    background: rgba(255,255,255,0.05);
+    border-radius: var(--radius-sm);
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+  }
+
+  /* ===== MAIN APP ===== */
+  #mainApp { display: none; min-height: 100vh; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 250px;
+    background: var(--sidebar-bg);
+    height: 100vh;
+    position: fixed;
+    left: 0; top: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: all 0.3s;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.2);
+  }
+
+  .sidebar-logo {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--sidebar-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sidebar-logo .s-icon {
+    width: 38px; height: 38px;
+    background: var(--primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .sidebar-logo .s-text h2 {
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.2;
+  }
+
+  .sidebar-logo .s-text span {
+    color: var(--sidebar-logout);
+    font-size: 11px;
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    padding: 16px 12px;
+    overflow-y: auto;
+  }
+
+  .nav-label {
+    color: var(--sidebar-label);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 0 8px;
+    margin: 16px 0 6px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--sidebar-text);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 13.5px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .nav-item:hover {
+    background: var(--sidebar-hover);
+    color: white;
+  }
+
+  .nav-item.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(232,56,13,0.35);
+  }
+
+  .nav-item i { width: 18px; text-align: center; font-size: 14px; }
+
+  .sidebar-footer {
+    padding: 16px 12px;
+    border-top: 1px solid var(--sidebar-border);
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: var(--sidebar-user-bg);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .user-avatar {
+    width: 34px; height: 34px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .user-details h4 { color: white; font-size: 12px; font-weight: 600; }
+  .user-details span { color: var(--sidebar-logout); font-size: 11px; }
+
+  .btn-logout {
+    background: none;
+    border: none;
+    color: var(--sidebar-logout);
+    cursor: pointer;
+    margin-left: auto;
+    padding: 4px;
+    transition: color 0.2s;
+    font-size: 14px;
+  }
+  .btn-logout:hover { color: var(--primary); }
+
+  /* MAIN CONTENT */
+  .main-content {
+    margin-left: 250px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* TOP NAV */
+  .topnav {
+    background: var(--white);
+    padding: 0 28px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: var(--shadow);
+  }
+
+  .topnav-left { display: flex; align-items: center; gap: 16px; }
+
+  .page-title { font-size: 16px; font-weight: 600; color: var(--text); }
+  .page-title span { color: var(--text-muted); font-weight: 400; font-size: 13px; }
+
+  .topnav-right { display: flex; align-items: center; gap: 12px; }
+
+  .date-badge {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 36px; height: 36px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    position: relative;
+  }
+  .icon-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+  .badge-dot {
+    position: absolute;
+    top: -2px; right: -2px;
+    width: 8px; height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+    border: 2px solid white;
+  }
+
+  /* PAGE SECTIONS */
+  .page-section { display: none; padding: 24px 28px; }
+  .page-section.active { display: block; }
+
+  /* STATS CARDS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .stat-card.red::before { background: var(--primary); }
+  .stat-card.green::before { background: var(--success); }
+  .stat-card.orange::before { background: var(--accent); }
+  .stat-card.blue::before { background: var(--info); }
+
+  .stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .stat-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .stat-icon.red { background: rgba(232,56,13,0.12); color: var(--primary); }
+  .stat-icon.green { background: rgba(39,174,96,0.12); color: var(--success); }
+  .stat-icon.orange { background: rgba(245,166,35,0.12); color: var(--accent); }
+  .stat-icon.blue { background: rgba(41,128,185,0.12); color: var(--info); }
+
+  .stat-change {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .stat-change.up { background: rgba(39,174,96,0.12); color: var(--success); }
+  .stat-change.down { background: rgba(231,76,60,0.12); color: var(--danger); }
+
+  .stat-value { font-size: 26px; font-weight: 700; color: var(--text); font-family: 'Inter', sans-serif; margin-bottom: 4px; }
+  .stat-label { font-size: 12px; color: var(--text-muted); }
+
+  /* TABLE */
+  .table-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .table-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .table-header h3 i { color: var(--primary); }
+
+  .table-actions { display: flex; gap: 8px; }
+
+  .btn {
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+  }
+
+  .btn-primary { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(232,56,13,0.3); }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+  .btn-success { background: var(--success); color: white; box-shadow: 0 2px 8px rgba(39,174,96,0.3); }
+  .btn-success:hover { background: #219a52; }
+  .btn-warning { background: var(--accent); color: white; }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-outline:hover { background: var(--bg); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-danger { background: var(--danger); color: white; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead th {
+    background: var(--thead-bg);
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody td {
+    padding: 12px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tbody tr:hover { background: var(--tr-hover); }
+
+  .product-cell { display: flex; align-items: center; gap: 10px; }
+
+  .product-thumb {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .product-name { font-weight: 500; font-size: 13px; }
+  .product-code { font-size: 11px; color: var(--text-muted); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    gap: 4px;
+  }
+  .badge-success { background: rgba(39,174,96,0.12); color: var(--success); }
+  .badge-danger { background: rgba(231,76,60,0.12); color: var(--danger); }
+  .badge-warning { background: rgba(245,166,35,0.12); color: var(--accent); }
+  .badge-info { background: rgba(41,128,185,0.12); color: var(--info); }
+  .badge-primary { background: rgba(232,56,13,0.12); color: var(--primary); }
+
+  .color-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+
+  /* COLOR TAG ROW */
+  .color-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .color-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-weight: 500;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(3px);
+    animation: fadeIn 0.2s ease;
+  }
+  .modal-overlay.open { display: flex; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: var(--white);
+    border-radius: 14px;
+    width: 600px;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: modalIn 0.3s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(-10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-header h3 { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .modal-header h3 i { color: var(--primary); }
+
+  .modal-close {
+    width: 30px; height: 30px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { background: var(--primary); color: white; }
+
+  .modal-body { padding: 20px 24px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-row.three { grid-template-columns: 1fr 1fr 1fr; }
+
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+  .form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--white);
+    transition: all 0.2s;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(232,56,13,0.1);
+  }
+
+  .modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    background: var(--modal-footer-bg);
+    border-radius: 0 0 14px 14px;
+  }
+
+  /* COLOR SIZE MATRIX */
+  .matrix-area {
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    background: var(--matrix-bg);
+    margin-bottom: 14px;
+  }
+
+  .matrix-area h4 {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 12px;
+  }
+
+  .matrix-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .matrix-row label {
+    min-width: 70px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .matrix-input {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .matrix-input input {
+    width: 60px;
+    padding: 5px 8px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: inherit;
+    text-align: center;
+  }
+
+  .matrix-input input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .matrix-input span {
+    font-size: 10px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .add-color-btn {
+    background: none;
+    border: 1.5px dashed var(--border);
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .add-color-btn:hover { border-color: var(--primary); color: var(--primary); background: rgba(232,56,13,0.05); }
+
+  /* SEARCH BAR */
+  .search-bar {
+    position: relative;
+    flex: 1;
+    max-width: 300px;
+  }
+
+  .search-bar input {
+    width: 100%;
+    padding: 8px 12px 8px 36px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-family: inherit;
+    background: var(--bg);
+    transition: all 0.2s;
+  }
+
+  .search-bar input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(232,56,13,0.08);
+  }
+
+  .search-bar i {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  /* SUMMARY CARDS */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .summary-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .summary-card h4 {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .summary-amount {
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+  }
+
+  /* AI CHAT */
+  .ai-chat {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 200;
+  }
+
+  .ai-chat-btn {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--primary), #FF6B4A);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 22px;
+    box-shadow: 0 8px 24px rgba(232,56,13,0.45);
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .ai-chat-btn:hover { transform: scale(1.08); box-shadow: 0 12px 30px rgba(232,56,13,0.55); }
+
+  .ai-pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid rgba(232,56,13,0.3);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+
+  .ai-chat-window {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    width: 360px;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    border: 1px solid var(--border);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    animation: chatIn 0.3s ease;
+  }
+
+  @keyframes chatIn {
+    from { opacity: 0; transform: scale(0.9) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .ai-chat-window.open { display: flex; }
+
+  .ai-chat-header {
+    background: linear-gradient(135deg, var(--primary), #FF6B4A);
+    padding: 14px 16px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ai-avatar {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .ai-chat-header h4 { font-size: 14px; font-weight: 600; }
+  .ai-chat-header p { font-size: 11px; opacity: 0.8; }
+
+  .ai-close-btn {
+    margin-left: auto;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    border-radius: 6px;
+    width: 26px; height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+  }
+
+  .ai-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    max-height: 320px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ai-msg {
+    max-width: 80%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .ai-msg.bot {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+    border-radius: 4px 10px 10px 10px;
+    color: var(--text);
+  }
+
+  .ai-msg.user {
+    background: var(--primary);
+    color: white;
+    align-self: flex-end;
+    border-radius: 10px 4px 10px 10px;
+  }
+
+  .ai-input-row {
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    background: var(--ai-input-bg);
+  }
+
+  .ai-input-row input {
+    flex: 1;
+    padding: 9px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: inherit;
+    background: var(--white);
+  }
+
+  .ai-input-row input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .ai-send-btn {
+    width: 34px; height: 34px;
+    background: var(--primary);
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .ai-send-btn:hover { background: var(--primary-dark); }
+
+  .ai-quick-btns {
+    padding: 8px 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .ai-quick-btn {
+    font-size: 10.5px;
+    padding: 4px 9px;
+    background: rgba(232,56,13,0.08);
+    border: 1px solid rgba(232,56,13,0.2);
+    color: var(--primary);
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .ai-quick-btn:hover { background: var(--primary); color: white; }
+
+  /* LOADING */
+  .loading-dot {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
+  }
+  .loading-dot span {
+    width: 5px; height: 5px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    animation: loadDot 1.2s infinite;
+  }
+  .loading-dot span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dot span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes loadDot {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  /* TOAST */
+  .toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .toast {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow-lg);
+    font-size: 13px;
+    min-width: 250px;
+    animation: toastIn 0.3s ease;
+    border-left: 4px solid var(--primary);
+  }
+
+  .toast.success { border-left-color: var(--success); }
+  .toast.error { border-left-color: var(--danger); }
+
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* TABS */
+  .tab-nav {
+    display: flex;
+    gap: 2px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    width: fit-content;
+  }
+
+  .tab-btn {
+    padding: 7px 16px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    background: var(--white);
+    color: var(--primary);
+    box-shadow: var(--shadow);
+    font-weight: 600;
+  }
+
+  /* CHART BAR */
+  .mini-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 50px;
+    padding: 0 4px;
+  }
+
+  .mini-bar {
+    flex: 1;
+    border-radius: 3px 3px 0 0;
+    background: rgba(232,56,13,0.2);
+    transition: all 0.3s;
+    min-height: 4px;
+    position: relative;
+  }
+
+  .mini-bar.active { background: var(--primary); }
+  .mini-bar:hover { background: var(--primary); }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text-muted);
+  }
+
+  .empty-state i {
+    font-size: 40px;
+    margin-bottom: 12px;
+    opacity: 0.3;
+    display: block;
+  }
+
+  .empty-state p { font-size: 14px; margin-bottom: 16px; }
+
+  /* PAGE HEADER */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-header h2 { font-size: 18px; font-weight: 700; color: var(--text); }
+  .page-header p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  /* RESPONSIVE helpers */
+  .flex { display: flex; }
+  .items-center { align-items: center; }
+  .gap-2 { gap: 8px; }
+  .mt-2 { margin-top: 8px; }
+  .text-right { text-align: right; }
+  .font-bold { font-weight: 700; }
+  .text-primary { color: var(--primary); }
+  .text-success { color: var(--success); }
+  .text-danger { color: var(--danger); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+  /* select2 style select */
+  select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%237F8C8D' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 30px;
+  }
+
+  /* Daily report */
+  .report-section { margin-bottom: 24px; }
+  .report-section h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--primary);
+    display: inline-block;
+  }
+
+  .color-size-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+
+  .color-size-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .color-size-item .csicon {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .color-size-item .csinfo { font-size: 11px; }
+  .color-size-item .csinfo b { font-size: 16px; font-family: 'Inter', sans-serif; display: block; }
+
+  /* settings */
+  .settings-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .settings-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .settings-card h3 i { color: var(--primary); }
+
+  /* ===== STOCK GLOBAL SEARCH ===== */
+  .stock-global-search {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+
+  .stock-global-search h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .global-search-bar {
+    position: relative;
+  }
+
+  .global-search-bar input {
+    width: 100%;
+    padding: 12px 16px 12px 44px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--bg);
+    transition: all 0.3s;
+    color: var(--text);
+  }
+
+  .global-search-bar input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(232,56,13,0.1);
+  }
+
+  .global-search-bar i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+    font-size: 16px;
+  }
+
+  .search-result-box {
+    margin-top: 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    display: none;
+  }
+
+  .search-result-box.visible { display: block; }
+
+  .search-result-header {
+    background: linear-gradient(135deg, var(--secondary), #16213E);
+    color: white;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .search-result-header h4 { font-size: 14px; font-weight: 600; }
+  .search-result-header span { font-size: 12px; opacity: 0.7; }
+
+  .search-result-body { padding: 14px; background: var(--card); }
+
+  .color-variation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .color-variation-card {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .color-variation-card .cvh {
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+  }
+
+  .color-variation-card .cvb {
+    padding: 8px 10px;
+    background: var(--card);
+  }
+
+  .size-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    margin: 2px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+  }
+
+  .size-chip.in-stock { background: rgba(39,174,96,0.1); color: var(--success); border-color: rgba(39,174,96,0.3); }
+  .size-chip.out-stock { background: rgba(231,76,60,0.1); color: var(--danger); border-color: rgba(231,76,60,0.3); }
+
+  /* ===== PROFILE PICTURE ===== */
+  .profile-pic-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .profile-pic-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 30px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .profile-pic-circle img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .profile-pic-circle:hover::after {
+    content: '\f030';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    border-radius: 50%;
+  }
+
+  .profile-name-display {
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Small avatar in sidebar footer */
+  .user-avatar {
+    width: 34px; height: 34px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .user-avatar img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  /* ===== STOCK UPDATE HISTORY ===== */
+  .stock-history-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stock-history-item:last-child { border-bottom: none; }
+
+  .history-icon {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(39,174,96,0.12);
+    color: var(--success);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .history-info { flex: 1; }
+  .history-info .hi-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .history-info .hi-sub { font-size: 11px; color: var(--text-muted); }
+  .history-date { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+
+  /* ===== FONT CONTROLS ===== */
+  .font-control-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .font-size-btn {
+    width: 30px; height: 30px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--text);
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+
+  .font-size-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+  .font-preview {
+    padding: 8px 12px;
+    background: var(--bg);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+    min-width: 60px;
+    text-align: center;
+  }
+
+  .font-select {
+    padding: 6px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+    background: var(--white);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  /* ===== LOGO EDIT ===== */
+  .logo-edit-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .logo-icon-edit {
+    width: 50px; height: 50px;
+    border-radius: 12px;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 22px;
+  }
+
+  /* ===== TOTAL STOCK EDIT (in Add Modal) ===== */
+  .total-stock-edit-box {
+    background: linear-gradient(135deg, rgba(232,56,13,0.06), rgba(232,56,13,0.02));
+    border: 2px dashed rgba(232,56,13,0.3);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .total-stock-edit-box h4 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .stock-date-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .stock-date-row label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    min-width: 80px;
+  }
+
+  /* Stock update modal - enhanced */
+  .stock-update-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+
+  .stock-update-table th {
+    background: var(--thead-bg);
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stock-update-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .stock-update-table input[type="number"] {
+    width: 70px;
+    padding: 5px 8px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    font-size: 13px;
+    text-align: center;
+    font-family: inherit;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+
+  .stock-update-table input[type="number"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(232,56,13,0.1);
+  }
+
+  .current-stock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(41,128,185,0.1);
+    color: var(--info);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* ===== CREATED BY FOOTER ===== */
+  .created-by-footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .created-by-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .created-by-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #E8380D;
+  }
+
+  .created-by-text span {
+    color: #E8380D;
+    font-weight: 800;
+  }
+
+  .cb2-line:nth-child(1) { width: 100px; }
+  .cb2-line:nth-child(2) { width: 60px; background: linear-gradient(90deg, transparent, #1976D2, transparent); }
+  .cb2-line:nth-child(3) { width: 100px; }
+  /* ===== THEME SWITCHER ===== */
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .theme-card {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .theme-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .theme-card.active-theme {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(232,56,13,0.2);
+  }
+
+  .theme-preview {
+    height: 80px;
+    display: flex;
+    overflow: hidden;
+  }
+
+  .tp-sidebar {
+    width: 28%;
+    height: 100%;
+  }
+
+  .tp-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+    gap: 4px;
+  }
+
+  .tp-topbar {
+    height: 16px;
+    border-radius: 3px;
+  }
+
+  .tp-cards {
+    flex: 1;
+    display: flex;
+    gap: 3px;
+  }
+
+  .tp-card {
+    flex: 1;
+    border-radius: 3px;
+  }
+
+  /* Light preview */
+  .theme-preview-light .tp-sidebar { background: #1A1A2E; }
+  .theme-preview-light { background: #F0F2F5; }
+  .theme-preview-light .tp-topbar { background: #FFFFFF; }
+  .theme-preview-light .tp-card { background: #FFFFFF; border: 1px solid #E1E5EA; }
+
+  /* Dark preview */
+  .theme-preview-dark { background: #0F0F0F; }
+  .theme-preview-dark .tp-sidebar { background: #111111; }
+  .theme-preview-dark .tp-topbar { background: #1A1A1A; }
+  .theme-preview-dark .tp-card { background: #1E1E1E; border: 1px solid #2C2C2C; }
+
+  /* Navy preview */
+  .theme-preview-navy { background: #0D1F3C; }
+  .theme-preview-navy .tp-sidebar { background: #0A1628; }
+  .theme-preview-navy .tp-topbar { background: #132545; }
+  .theme-preview-navy .tp-card { background: #172B50; border: 1px solid #1E3A6E; }
+
+  /* OLED preview */
+  .theme-preview-oled { background: #000000; }
+  .theme-preview-oled .tp-sidebar { background: #000000; border-right: 1px solid #1A1A1A; }
+  .theme-preview-oled .tp-topbar { background: #0A0A0A; }
+  .theme-preview-oled .tp-card { background: #0D0D0D; border: 1px solid #1A1A1A; }
+
+  .theme-info {
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+  }
+
+  .theme-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .theme-check {
+    color: var(--primary);
+    font-size: 14px;
+    display: none;
+  }
+
+  .theme-card.active-theme .theme-check {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="loginPage">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="logo-icon"><i class="fas fa-boxes-stacked"></i></div>
+      <h1>StockMaster Pro</h1>
+      <p>ইনভেন্টরি ম্যানেজমেন্ট সিস্টেম</p>
+    </div>
+    <div class="login-form">
+      <div class="form-group">
+        <label>ইউজার আইডি</label>
+        <input type="text" id="loginUser" placeholder="আপনার ইউজার আইডি লিখুন" value="admin">
+      </div>
+      <div class="form-group">
+        <label>পাসওয়ার্ড</label>
+        <input type="password" id="loginPass" placeholder="পাসওয়ার্ড লিখুন" value="1234">
+      </div>
+      <button class="btn-login" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> লগইন করুন</button>
+      <p class="login-error" id="loginError">❌ ভুল ইউজার আইডি বা পাসওয়ার্ড!</p>
+    </div>
+    <div class="demo-hint">
+      <i class="fas fa-info-circle"></i> ডেমো: আইডি <strong>admin</strong> / পাসওয়ার্ড <strong>1234</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="mainApp">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo" id="sidebarLogoArea" style="cursor:pointer" onclick="showPage('settings', document.querySelector('.nav-item[onclick*=settings]'))">
+      <div class="s-icon" id="sidebarLogoIcon"><i class="fas fa-boxes-stacked"></i></div>
+      <div class="s-text">
+        <h2 id="sidebarAppName">StockMaster</h2>
+        <span id="sidebarAppSub">Pro v2.0</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">প্রধান মেনু</div>
+      <div class="nav-item active" onclick="showPage('dashboard', this)">
+        <i class="fas fa-chart-pie"></i> ড্যাশবোর্ড
+      </div>
+      <div class="nav-item" onclick="showPage('stock', this)">
+        <i class="fas fa-warehouse"></i> স্টক ম্যানেজমেন্ট
+      </div>
+      <div class="nav-item" onclick="showPage('sales', this)">
+        <i class="fas fa-shopping-cart"></i> সেল / রিটার্ন
+      </div>
+      <div class="nav-label">রিপোর্ট</div>
+      <div class="nav-item" onclick="showPage('daily', this)">
+        <i class="fas fa-calendar-day"></i> দৈনিক রিপোর্ট
+      </div>
+      <div class="nav-item" onclick="showPage('products', this)">
+        <i class="fas fa-tags"></i> প্রোডাক্ট লিস্ট
+      </div>
+      <div class="nav-label">সেটিংস</div>
+      <div class="nav-item" onclick="showPage('settings', this)">
+        <i class="fas fa-cog"></i> সেটিংস
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info" onclick="showPage('settings', document.querySelector('.nav-item[onclick*=settings]'))">
+        <div class="user-avatar" id="sidebarAvatarWrap">
+          <i class="fas fa-user" id="sidebarAvatarIcon"></i>
+        </div>
+        <div class="user-details">
+          <h4 id="sidebarUser">Admin</h4>
+          <span id="sidebarShopName">আমার দোকান</span>
+        </div>
+        <button class="btn-logout" onclick="event.stopPropagation();doLogout()" title="লগআউট">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TOP NAV -->
+    <div class="topnav">
+      <div class="topnav-left">
+        <div class="page-title" id="pageTitle">ড্যাশবোর্ড <span>/ হোম</span></div>
+      </div>
+      <div class="topnav-right">
+        <div class="date-badge">
+          <i class="fas fa-calendar"></i>
+          <span id="currentDate"></span>
+        </div>
+        <div class="icon-btn" onclick="toggleAI()" title="AI অ্যাসিস্ট্যান্ট">
+          <i class="fas fa-robot"></i>
+          <span class="badge-dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <div class="page-section active" id="dashboardPage">
+      <div class="stats-grid">
+        <div class="stat-card red">
+          <div class="stat-top">
+            <div class="stat-icon red"><i class="fas fa-boxes"></i></div>
+            <span class="stat-change up" id="statTotalQty">0</span>
+          </div>
+          <div class="stat-value" id="statStock">0</div>
+          <div class="stat-label">মোট স্টক (পিস)</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-top">
+            <div class="stat-icon green"><i class="fas fa-cart-shopping"></i></div>
+            <span class="stat-change up" id="statSaleChange">আজ</span>
+          </div>
+          <div class="stat-value" id="statSold">0</div>
+          <div class="stat-label">আজকের সেল (পিস)</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-top">
+            <div class="stat-icon orange"><i class="fas fa-undo"></i></div>
+            <span class="stat-change down" id="statReturnCount">আজ</span>
+          </div>
+          <div class="stat-value" id="statReturn">0</div>
+          <div class="stat-label">আজকের রিটার্ন (পিস)</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-top">
+            <div class="stat-icon blue"><i class="fas fa-bangladeshi-taka-sign"></i></div>
+            <span class="stat-change up">আজ</span>
+          </div>
+          <div class="stat-value" id="statRevenue">৳ 0</div>
+          <div class="stat-label">আজকের রেভিনিউ</div>
+        </div>
+      </div>
+
+      <!-- Recent activity -->
+      <div class="table-card">
+        <div class="table-header">
+          <h3><i class="fas fa-clock"></i> সাম্প্রতিক কার্যক্রম</h3>
+          <div class="table-actions">
+            <button class="btn btn-primary btn-sm" onclick="showPage('sales', document.querySelector('.nav-item:nth-child(3)'))">
+              <i class="fas fa-plus"></i> নতুন সেল
+            </button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>সময়</th>
+              <th>প্রোডাক্ট</th>
+              <th>কালার / সাইজ</th>
+              <th>পরিমাণ</th>
+              <th>ধরন</th>
+              <th>মূল্য</th>
+            </tr>
+          </thead>
+          <tbody id="recentTable">
+            <tr>
+              <td colspan="6">
+                <div class="empty-state">
+                  <i class="fas fa-inbox"></i>
+                  <p>এখনো কোনো কার্যক্রম নেই</p>
+                  <button class="btn btn-primary btn-sm" onclick="showPage('sales', null)">প্রথম সেল যোগ করুন</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== STOCK PAGE ===== -->
+    <div class="page-section" id="stockPage">
+      <div class="page-header">
+        <div>
+          <h2><i class="fas fa-warehouse text-primary"></i> স্টক ম্যানেজমেন্ট</h2>
+          <p>প্রোডাক্ট কোড দিয়ে স্টক আপডেট করুন</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('addStockModal')">
+          <i class="fas fa-plus"></i> নতুন স্টক যোগ করুন
+        </button>
+      </div>
+
+      <!-- GLOBAL SEARCH BAR -->
+      <div class="stock-global-search">
+        <h4><i class="fas fa-search" style="color:var(--primary)"></i> প্রোডাক্ট কোড দিয়ে দ্রুত সার্চ করুন</h4>
+        <div class="global-search-bar">
+          <i class="fas fa-barcode"></i>
+          <input type="text" id="globalCodeSearch" placeholder="প্রোডাক্ট কোড লিখুন (যেমন: SH-001) — কালার, সাইজ ও স্টক সব দেখাবে..." oninput="globalCodeSearchFn()" autocomplete="off">
+        </div>
+        <div class="search-result-box" id="searchResultBox">
+          <div class="search-result-header">
+            <h4 id="srTitle">—</h4>
+            <span id="srCode">—</span>
+          </div>
+          <div class="search-result-body" id="srBody"></div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-header">
+          <h3><i class="fas fa-list"></i> স্টক তালিকা</h3>
+          <div class="table-actions">
+            <div class="search-bar">
+              <i class="fas fa-search"></i>
+              <input type="text" placeholder="প্রোডাক্ট কোড বা নাম খুঁজুন..." id="stockSearch" oninput="filterStock()">
+            </div>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>প্রোডাক্ট</th>
+              <th>কোড</th>
+              <th>কালার / সাইজ বিবরণ</th>
+              <th>মোট স্টক</th>
+              <th>মূল্য/পিস</th>
+              <th>স্টক মূল্য</th>
+              <th>অ্যাকশন</th>
+            </tr>
+          </thead>
+          <tbody id="stockTable">
+            <tr>
+              <td colspan="7">
+                <div class="empty-state">
+                  <i class="fas fa-boxes-stacked"></i>
+                  <p>কোনো স্টক নেই। প্রথমে স্টক যোগ করুন।</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== SALES PAGE ===== -->
+    <div class="page-section" id="salesPage">
+      <div class="page-header">
+        <div>
+          <h2><i class="fas fa-shopping-cart text-primary"></i> সেল / রিটার্ন ম্যানেজমেন্ট</h2>
+          <p>দৈনিক সেল ও রিটার্ন ট্র্যাক করুন</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-success" onclick="openSaleModal('sale')">
+            <i class="fas fa-plus"></i> নতুন সেল
+          </button>
+          <button class="btn btn-warning" onclick="openSaleModal('return')">
+            <i class="fas fa-undo"></i> রিটার্ন
+          </button>
+        </div>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab('saleTab', this)">সেল লিস্ট</button>
+        <button class="tab-btn" onclick="switchTab('returnTab', this)">রিটার্ন লিস্ট</button>
+      </div>
+
+      <div id="saleTab">
+        <div class="table-card">
+          <div class="table-header">
+            <h3><i class="fas fa-cart-shopping"></i> সেল তালিকা</h3>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>তারিখ/সময়</th>
+                <th>প্রোডাক্ট</th>
+                <th>কালার</th>
+                <th>সাইজ</th>
+                <th>পরিমাণ</th>
+                <th>মূল্য</th>
+                <th>মোট</th>
+              </tr>
+            </thead>
+            <tbody id="saleTable">
+              <tr><td colspan="7">
+                <div class="empty-state"><i class="fas fa-cart-shopping"></i><p>কোনো সেল নেই</p></div>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="returnTab" style="display:none">
+        <div class="table-card">
+          <div class="table-header">
+            <h3><i class="fas fa-undo"></i> রিটার্ন তালিকা</h3>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>তারিখ/সময়</th>
+                <th>প্রোডাক্ট</th>
+                <th>কালার</th>
+                <th>সাইজ</th>
+                <th>পরিমাণ</th>
+                <th>মূল্য</th>
+                <th>মোট</th>
+              </tr>
+            </thead>
+            <tbody id="returnTable">
+              <tr><td colspan="7">
+                <div class="empty-state"><i class="fas fa-undo"></i><p>কোনো রিটার্ন নেই</p></div>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DAILY REPORT ===== -->
+    <div class="page-section" id="dailyPage">
+      <div class="page-header">
+        <div>
+          <h2><i class="fas fa-calendar-day text-primary"></i> দৈনিক রিপোর্ট</h2>
+          <p>আজকের সম্পূর্ণ বিক্রয় ও ইনভেন্টরি সারসংক্ষেপ</p>
+        </div>
+        <div class="flex gap-2">
+          <input type="date" id="reportDate" class="form-control" style="width:160px" onchange="generateReport()">
+          <button class="btn btn-outline" onclick="printReport()"><i class="fas fa-print"></i> প্রিন্ট</button>
+        </div>
+      </div>
+
+      <div id="reportContent">
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h4><i class="fas fa-cart-shopping" style="color:var(--success)"></i> মোট সেল</h4>
+            <div class="summary-amount text-success" id="rptSale">0 পিস</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:4px" id="rptSaleAmt">৳ 0</div>
+          </div>
+          <div class="summary-card">
+            <h4><i class="fas fa-undo" style="color:var(--warning)"></i> মোট রিটার্ন</h4>
+            <div class="summary-amount text-danger" id="rptReturn">0 পিস</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:4px" id="rptReturnAmt">৳ 0</div>
+          </div>
+          <div class="summary-card">
+            <h4><i class="fas fa-bangladeshi-taka-sign" style="color:var(--primary)"></i> নিট রেভিনিউ</h4>
+            <div class="summary-amount text-primary" id="rptNet">৳ 0</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:4px" id="rptNetPcs">0 পিস নিট</div>
+          </div>
+        </div>
+
+        <div class="report-section">
+          <h3>কালার অনুযায়ী সেল</h3>
+          <div class="color-size-grid" id="colorSaleReport">
+            <div style="color:var(--text-muted);font-size:13px">কোনো ডেটা নেই</div>
+          </div>
+        </div>
+
+        <div class="report-section" style="margin-top:20px">
+          <h3>সাইজ অনুযায়ী সেল</h3>
+          <div class="color-size-grid" id="sizeSaleReport">
+            <div style="color:var(--text-muted);font-size:13px">কোনো ডেটা নেই</div>
+          </div>
+        </div>
+
+        <div class="report-section" style="margin-top:20px">
+          <h3>অবশিষ্ট স্টক</h3>
+          <div id="remainingStockReport">
+            <div class="empty-state" style="padding:24px">
+              <i class="fas fa-boxes-stacked"></i>
+              <p>স্টক ডেটা নেই</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PRODUCTS PAGE ===== -->
+    <div class="page-section" id="productsPage">
+      <div class="page-header">
+        <div>
+          <h2><i class="fas fa-tags text-primary"></i> প্রোডাক্ট তালিকা</h2>
+          <p>সকল প্রোডাক্টের বিস্তারিত তথ্য</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-header">
+          <h3><i class="fas fa-boxes"></i> সকল প্রোডাক্ট</h3>
+          <div class="table-actions">
+            <div class="search-bar">
+              <i class="fas fa-search"></i>
+              <input type="text" placeholder="খুঁজুন..." id="productSearch" oninput="filterProducts()">
+            </div>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>প্রোডাক্ট</th>
+              <th>কোড</th>
+              <th>কালার</th>
+              <th>সাইজ</th>
+              <th>মূল্য/পিস</th>
+              <th>মোট স্টক</th>
+              <th>সেল হয়েছে</th>
+              <th>রিটার্ন</th>
+              <th>বাকি</th>
+            </tr>
+          </thead>
+          <tbody id="productTable">
+            <tr><td colspan="9">
+              <div class="empty-state"><i class="fas fa-tags"></i><p>কোনো প্রোডাক্ট নেই</p></div>
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS PAGE ===== -->
+    <div class="page-section" id="settingsPage">
+      <div class="page-header">
+        <div>
+          <h2><i class="fas fa-cog text-primary"></i> সেটিংস</h2>
+          <p>সিস্টেম কনফিগারেশন পরিচালনা করুন</p>
+        </div>
+      </div>
+
+      <!-- THEME SETTINGS -->
+      <div class="settings-card">
+        <h3><i class="fas fa-palette"></i> থিম মোড</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">আপনার পছন্দমতো থিম বেছে নিন। সম্পূর্ণ অ্যাপ সেই থিমে পরিবর্তন হয়ে যাবে।</p>
+        <div class="theme-grid">
+          <div class="theme-card" data-theme-val="light" onclick="applyTheme('light')">
+            <div class="theme-preview theme-preview-light">
+              <div class="tp-sidebar"></div>
+              <div class="tp-content">
+                <div class="tp-topbar"></div>
+                <div class="tp-cards">
+                  <div class="tp-card"></div>
+                  <div class="tp-card"></div>
+                  <div class="tp-card"></div>
+                </div>
+              </div>
+            </div>
+            <div class="theme-info">
+              <span class="theme-name">☀️ লাইট থিম</span>
+              <span class="theme-check" id="check-light"><i class="fas fa-check-circle"></i></span>
+            </div>
+          </div>
+
+          <div class="theme-card" data-theme-val="dark" onclick="applyTheme('dark')">
+            <div class="theme-preview theme-preview-dark">
+              <div class="tp-sidebar"></div>
+              <div class="tp-content">
+                <div class="tp-topbar"></div>
+                <div class="tp-cards">
+                  <div class="tp-card"></div>
+                  <div class="tp-card"></div>
+                  <div class="tp-card"></div>
+                </div>
+              </div>
+            </div>
+            <div class="theme-info">
+              <span class="theme-name">🌙 ডার্ক থিম</span>
+              <span class="theme-check" id="check-dark"><i class="fas fa-check-circle"></i></span>
+            </div>
+          </div>
+
+          <div class="theme-card" data-theme-val="navy" onclick="applyTheme('navy')">
+            <div class="theme-preview theme-preview-navy">
+              <div class="tp-sidebar"></div>
+              <div class="tp-content">
+                <div class="tp-topbar"></div>
+                <div class="tp-cards">
+                  <div class="tp-card"></div>
+                  <div class="tp-card"></div>
+                  <div class="tp-card"></div>
+                </div>
+              </div>
+            </div>
+            <div class="theme-info">
+              <span class="theme-name">🌊 নেভি ব্লু থিম</span>
+              <span class="theme-check" id="check-navy"><i class="fas fa-check-circle"></i></span>
+            </div>
+          </div>
+
+          <div class="theme-card" data-theme-val="oled" onclick="applyTheme('oled')">
+            <div class="theme-preview theme-preview-oled">
+              <div class="tp-sidebar"></div>
+              <div class="tp-content">
+                <div class="tp-topbar"></div>
+                <div class="tp-cards">
+                  <div class="tp-card"></div>
+                  <div class="tp-card"></div>
+                  <div class="tp-card"></div>
+                </div>
+              </div>
+            </div>
+            <div class="theme-info">
+              <span class="theme-name">⬛ ওলেড থিম</span>
+              <span class="theme-check" id="check-oled"><i class="fas fa-check-circle"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE & SHOP PICTURE -->
+      <div class="settings-card">
+        <h3><i class="fas fa-user-circle"></i> প্রোফাইল ও দোকানের তথ্য</h3>
+        <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+          <!-- Profile Picture -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;min-width:120px">
+            <div style="width:90px;height:90px;border-radius:50%;background:var(--primary);border:3px solid var(--border);display:flex;align-items:center;justify-content:center;color:white;font-size:36px;overflow:hidden;position:relative;cursor:pointer" onclick="document.getElementById('profilePicInput').click()" id="profilePicPreview">
+              <i class="fas fa-user" id="profilePicIcon"></i>
+            </div>
+            <input type="file" id="profilePicInput" accept="image/*" style="display:none" onchange="uploadProfilePic(event)">
+            <button class="btn btn-outline btn-sm" onclick="document.getElementById('profilePicInput').click()">
+              <i class="fas fa-camera"></i> ছবি বদলান
+            </button>
+            <button class="btn btn-sm" style="background:var(--bg);border:1px solid var(--border);color:var(--danger);font-size:11px" onclick="removeProfilePic()">
+              <i class="fas fa-trash"></i> ছবি মুছুন
+            </button>
+          </div>
+          <!-- Shop/Name Info -->
+          <div style="flex:1;min-width:220px">
+            <div class="form-row">
+              <div class="form-group">
+                <label>আপনার নাম</label>
+                <input type="text" class="form-control" id="ownerNameField" placeholder="আপনার পূর্ণ নাম">
+              </div>
+              <div class="form-group">
+                <label>দোকানের নাম</label>
+                <input type="text" class="form-control" id="shopNameField" placeholder="দোকানের নাম লিখুন">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>ফোন নম্বর</label>
+                <input type="text" class="form-control" id="shopPhoneField" placeholder="01XXXXXXXXX">
+              </div>
+              <div class="form-group">
+                <label>ঠিকানা</label>
+                <input type="text" class="form-control" id="shopAddressField" placeholder="দোকানের ঠিকানা">
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="saveProfileInfo()">
+              <i class="fas fa-save"></i> প্রোফাইল সংরক্ষণ করুন
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGO & APP NAME EDITOR -->
+      <div class="settings-card">
+        <h3><i class="fas fa-store"></i> অ্যাপের লোগো ও নাম পরিবর্তন করুন</h3>
+        <div class="logo-edit-wrap" style="margin-bottom:16px">
+          <div class="logo-icon-edit" id="logoPreviewBox">
+            <i class="fas fa-boxes-stacked" id="logoPreviewIcon"></i>
+          </div>
+          <div style="flex:1">
+            <div class="form-row">
+              <div class="form-group">
+                <label>অ্যাপের নাম</label>
+                <input type="text" class="form-control" id="appNameInput" placeholder="StockMaster" oninput="previewAppName()">
+              </div>
+              <div class="form-group">
+                <label>সাবটাইটেল</label>
+                <input type="text" class="form-control" id="appSubInput" placeholder="Pro v2.0" oninput="previewAppName()">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>লোগো আইকন (Font Awesome class)</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+                <button class="btn btn-outline btn-sm" onclick="setLogoIcon('fa-boxes-stacked')"><i class="fas fa-boxes-stacked"></i></button>
+                <button class="btn btn-outline btn-sm" onclick="setLogoIcon('fa-store')"><i class="fas fa-store"></i></button>
+                <button class="btn btn-outline btn-sm" onclick="setLogoIcon('fa-warehouse')"><i class="fas fa-warehouse"></i></button>
+                <button class="btn btn-outline btn-sm" onclick="setLogoIcon('fa-shop')"><i class="fas fa-shop"></i></button>
+                <button class="btn btn-outline btn-sm" onclick="setLogoIcon('fa-bag-shopping')"><i class="fas fa-bag-shopping"></i></button>
+                <button class="btn btn-outline btn-sm" onclick="setLogoIcon('fa-shirt')"><i class="fas fa-shirt"></i></button>
+                <button class="btn btn-outline btn-sm" onclick="setLogoIcon('fa-tag')"><i class="fas fa-tag"></i></button>
+                <button class="btn btn-outline btn-sm" onclick="setLogoIcon('fa-star')"><i class="fas fa-star"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="saveAppBranding()">
+          <i class="fas fa-save"></i> লোগো ও নাম সংরক্ষণ করুন
+        </button>
+      </div>
+
+      <!-- FONT CONTROLS -->
+      <div class="settings-card">
+        <h3><i class="fas fa-font"></i> ফন্ট ও টেক্সট সেটিংস</h3>
+        <div style="margin-bottom:16px">
+          <label style="display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;color:var(--text)">ফন্ট বেছে নিন</label>
+          <select class="font-select" id="fontSelector" onchange="changeFont(this.value)" style="width:100%;max-width:320px">
+            <option value="Hind Siliguri">Hind Siliguri (ডিফল্ট)</option>
+            <option value="Anek Bangla">Anek Bangla (বোল্ড স্টাইল)</option>
+            <option value="Baloo Da 2">Baloo Da 2 (রাউন্ড স্টাইল)</option>
+            <option value="Noto Sans Bengali">Noto Sans Bengali (ক্লিন)</option>
+            <option value="Inter">Inter (ইংরেজি স্টাইল)</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;color:var(--text)">ফন্ট সাইজ নিয়ন্ত্রণ করুন</label>
+          <div class="font-control-bar">
+            <button class="font-size-btn" onclick="changeFontSize(-1)" title="ছোট করুন">A-</button>
+            <div class="font-preview" id="fontSizeDisplay">14px</div>
+            <button class="font-size-btn" onclick="changeFontSize(1)" title="বড় করুন">A+</button>
+            <button class="btn btn-outline btn-sm" onclick="resetFontSize()"><i class="fas fa-rotate-left"></i> রিসেট</button>
+          </div>
+          <div style="margin-top:10px;padding:12px;background:var(--bg);border-radius:6px;border:1px solid var(--border)">
+            <p style="font-size:inherit;color:var(--text)">এটি একটি ফন্ট প্রিভিউ টেক্সট। এখানে বাংলা ও English উভয়ই দেখাবে। স্টক: <b>১২৫ পিস</b> | মূল্য: <b>৳ ৪৫০</b></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCOUNT SETTINGS -->
+      <div class="settings-card">
+        <h3><i class="fas fa-user-cog"></i> অ্যাকাউন্ট পরিচালনা</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>ইউজার আইডি পরিবর্তন করুন</label>
+            <input type="text" class="form-control" id="newUsername" placeholder="নতুন ইউজার আইডি">
+          </div>
+          <div class="form-group">
+            <label>বর্তমান পাসওয়ার্ড</label>
+            <input type="password" class="form-control" id="currentPass" placeholder="বর্তমান পাসওয়ার্ড">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>নতুন পাসওয়ার্ড</label>
+            <input type="password" class="form-control" id="newPass" placeholder="নতুন পাসওয়ার্ড">
+          </div>
+          <div class="form-group">
+            <label>পাসওয়ার্ড নিশ্চিত করুন</label>
+            <input type="password" class="form-control" id="confirmPass" placeholder="পাসওয়ার্ড পুনরায় লিখুন">
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="updateCredentials()">
+          <i class="fas fa-save"></i> সংরক্ষণ করুন
+        </button>
+      </div>
+
+      <div class="settings-card">
+        <h3><i class="fas fa-trash-alt" style="color:var(--danger)"></i> ডেটা ম্যানেজমেন্ট</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px">সাবধান! এই অপশনটি সব ডেটা মুছে ফেলবে।</p>
+        <button class="btn btn-danger" onclick="clearAllData()">
+          <i class="fas fa-trash"></i> সব ডেটা মুছুন
+        </button>
+      </div>
+    </div>
+
+  </div><!-- main-content -->
+
+  <!-- CREATED BY FOOTER -->
+  <div class="created-by-footer">
+    <div class="created-by-inner">
+      <div class="created-by-text">Created By &nbsp;<span>Muhammad</span> &nbsp;— 2026</div>
+    </div>
+  </div>
+
+</div><!-- mainApp -->
+
+<!-- ===== ADD STOCK MODAL ===== -->
+<div class="modal-overlay" id="addStockModal">
+  <div class="modal" style="width:680px">
+    <div class="modal-header">
+      <h3><i class="fas fa-plus-circle"></i> নতুন স্টক যোগ করুন</h3>
+      <button class="modal-close" onclick="closeModal('addStockModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>প্রোডাক্ট কোড *</label>
+          <input type="text" class="form-control" id="prodCode" placeholder="যেমন: SH-001">
+        </div>
+        <div class="form-group">
+          <label>প্রোডাক্ট নাম *</label>
+          <input type="text" class="form-control" id="prodName" placeholder="যেমন: শার্ট">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>বিভাগ</label>
+          <input type="text" class="form-control" id="prodCategory" placeholder="যেমন: পোশাক, জুতা...">
+        </div>
+        <div class="form-group">
+          <label>প্রতি পিস মূল্য (৳) *</label>
+          <input type="number" class="form-control" id="prodPrice" placeholder="0" value="0">
+        </div>
+      </div>
+
+      <!-- STOCK DATE & TOTAL STOCK EDIT BOX -->
+      <div class="total-stock-edit-box">
+        <h4><i class="fas fa-calendar-check"></i> স্টক ইন তারিখ ও মোট স্টক এডিট</h4>
+        <div class="stock-date-row">
+          <label><i class="fas fa-calendar-alt" style="color:var(--primary)"></i> স্টক রিসিভ তারিখ:</label>
+          <input type="date" class="form-control" id="stockInDate" style="width:180px" value="">
+          <span style="font-size:12px;color:var(--text-muted)">— কোন তারিখে স্টক ঢুকেছে</span>
+        </div>
+        <div style="margin-top:10px;font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <i class="fas fa-info-circle" style="color:var(--info)"></i>
+          নিচে কালার ও সাইজ অনুযায়ী স্টক সংখ্যা ম্যানুয়ালি এডিট করুন।
+          প্রতিটি বক্সে কতটা স্টক ঢুকেছে তা লিখুন। <b>০ মানে সেই সাইজে স্টক নেই।</b>
+        </div>
+      </div>
+
+      <div class="matrix-area">
+        <h4><i class="fas fa-palette"></i> কালার ও সাইজ স্টক (ম্যানুয়ালি এন্ট্রি করুন)</h4>
+        <div id="colorRows"></div>
+        <button class="add-color-btn" onclick="addColorRow()">
+          <i class="fas fa-plus"></i> কালার যোগ করুন
+        </button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('addStockModal')">বাতিল</button>
+      <button class="btn btn-primary" onclick="saveStock()">
+        <i class="fas fa-save"></i> স্টক সংরক্ষণ করুন
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STOCK UPDATE MODAL (Enhanced) ===== -->
+<div class="modal-overlay" id="stockUpdateModal">
+  <div class="modal" style="width:720px">
+    <div class="modal-header">
+      <h3><i class="fas fa-pen-to-square" style="color:var(--success)"></i> স্টক আপডেট করুন</h3>
+      <button class="modal-close" onclick="closeModal('stockUpdateModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="stockUpdateBody">
+      <!-- filled dynamically -->
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('stockUpdateModal')">বাতিল</button>
+      <button class="btn btn-success" onclick="saveStockUpdate()">
+        <i class="fas fa-save"></i> স্টক আপডেট সংরক্ষণ করুন
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SALE/RETURN MODAL ===== -->
+<div class="modal-overlay" id="saleModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="saleModalTitle"><i class="fas fa-cart-shopping"></i> নতুন সেল</h3>
+      <button class="modal-close" onclick="closeModal('saleModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>প্রোডাক্ট *</label>
+          <select class="form-control" id="saleProduct" onchange="loadSaleOptions()">
+            <option value="">প্রোডাক্ট বেছে নিন</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>কালার *</label>
+          <select class="form-control" id="saleColor" onchange="loadSizesForColor()">
+            <option value="">কালার বেছে নিন</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>সাইজ *</label>
+          <select class="form-control" id="saleSize">
+            <option value="">সাইজ বেছে নিন</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>পরিমাণ (পিস) *</label>
+          <input type="number" class="form-control" id="saleQty" placeholder="0" min="1">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>নোট (ঐচ্ছিক)</label>
+        <input type="text" class="form-control" id="saleNote" placeholder="কোনো বিশেষ নোট...">
+      </div>
+      <div id="salePreview" style="display:none; background:var(--bg); border-radius:var(--radius-sm); padding:12px; border:1px solid var(--border); font-size:13px;">
+        <b>প্রিভিউ:</b> <span id="previewText"></span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('saleModal')">বাতিল</button>
+      <button class="btn btn-primary" id="saleSubmitBtn" onclick="saveSaleReturn()">
+        <i class="fas fa-check"></i> নিশ্চিত করুন
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AI CHAT WIDGET ===== -->
+<div class="ai-chat" id="aiChat">
+  <div class="ai-chat-window" id="aiChatWindow">
+    <div class="ai-chat-header">
+      <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+      <div>
+        <h4>AI অ্যাসিস্ট্যান্ট</h4>
+        <p>আমি আপনার স্টক সহকারী ✨</p>
+      </div>
+      <button class="ai-close-btn" onclick="toggleAI()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="ai-quick-btns">
+      <button class="ai-quick-btn" onclick="aiQuick('আজকের সেল রিপোর্ট দাও')">আজকের রিপোর্ট</button>
+      <button class="ai-quick-btn" onclick="aiQuick('মোট স্টক কত?')">মোট স্টক</button>
+      <button class="ai-quick-btn" onclick="aiQuick('কোন প্রোডাক্টের স্টক কম?')">কম স্টক</button>
+      <button class="ai-quick-btn" onclick="aiQuick('আজকের রেভিনিউ কত?')">রেভিনিউ</button>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg bot">
+        👋 আস্সালামু আলাইকুম! আমি আপনার <b>AI স্টক অ্যাসিস্ট্যান্ট</b>।<br><br>
+        আমাকে যা জিজ্ঞেস করতে পারেন:<br>
+        • স্টক যোগ করুন / আপডেট করুন<br>
+        • সেল ও রিটার্ন রেকর্ড করুন<br>
+        • রিপোর্ট তৈরি করুন<br>
+        • যেকোনো তথ্য জানুন
+      </div>
+    </div>
+    <div class="ai-input-row">
+      <input type="text" id="aiInput" placeholder="আপনার প্রশ্ন লিখুন..." onkeydown="if(event.key==='Enter')sendAI()">
+      <button class="ai-send-btn" onclick="sendAI()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <button class="ai-chat-btn" onclick="toggleAI()">
+    <div class="ai-pulse"></div>
+    <i class="fas fa-robot"></i>
+  </button>
+</div>
+
+<script>
+// ===== DATA STORE =====
+let DB = {
+  credentials: { user: 'admin', pass: '1234' },
+  products: [],
+  sales: [],
+  returns: [],
+  stockHistory: [],
+  bizInfo: { name: 'আমার দোকান', owner: 'মালিক', phone: '', address: '' },
+  profile: { pic: null, name: 'Admin' },
+  branding: { appName: 'StockMaster', appSub: 'Pro v2.0', logoIcon: 'fa-boxes-stacked' },
+  fontSettings: { family: 'Hind Siliguri', size: 14 }
+};
+
+const COLORS_PALETTE = {
+  'লাল': '#E74C3C', 'নীল': '#2980B9', 'সবুজ': '#27AE60', 'কালো': '#2C3E50',
+  'সাদা': '#BDC3C7', 'হলুদ': '#F1C40F', 'গোলাপি': '#E91E63', 'বেগুনি': '#9B59B6',
+  'কমলা': '#E67E22', 'ধূসর': '#95A5A6', 'আকাশি': '#00BCD4', 'বাদামি': '#795548'
+};
+
+function getColorHex(name) {
+  return COLORS_PALETTE[name] || '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');
+}
+
+function saveDB() {
+  localStorage.setItem('stockmasterDB', JSON.stringify(DB));
+}
+
+function loadDB() {
+  const saved = localStorage.getItem('stockmasterDB');
+  if (saved) DB = JSON.parse(saved);
+}
+
+// ===== LOGIN =====
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value.trim();
+  if (u === DB.credentials.user && p === DB.credentials.pass) {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('mainApp').style.display = 'block';
+    document.getElementById('sidebarUser').textContent = DB.profile.name || u;
+    document.getElementById('sidebarShopName').textContent = DB.bizInfo.name || 'আমার দোকান';
+    applyBranding();
+    applyFontSettings();
+    applyProfilePic();
+    updateDate();
+    refreshAll();
+    document.getElementById('reportDate').value = todayStr();
+    generateReport();
+    loadSettingsFields();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+    setTimeout(() => document.getElementById('loginError').style.display = 'none', 3000);
+  }
+}
+
+function doLogout() {
+  document.getElementById('mainApp').style.display = 'none';
+  document.getElementById('loginPage').style.display = 'flex';
+}
+
+document.getElementById('loginPass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+// ===== NAVIGATION =====
+function showPage(page, el) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(page + 'Page').classList.add('active');
+  if (el) el.classList.add('active');
+  const titles = {
+    dashboard: 'ড্যাশবোর্ড <span>/ হোম</span>',
+    stock: 'স্টক ম্যানেজমেন্ট <span>/ ইনভেন্টরি</span>',
+    sales: 'সেল / রিটার্ন <span>/ ট্র্যাকিং</span>',
+    daily: 'দৈনিক রিপোর্ট <span>/ সারসংক্ষেপ</span>',
+    products: 'প্রোডাক্ট তালিকা <span>/ সব প্রোডাক্ট</span>',
+    settings: 'সেটিংস <span>/ কনফিগারেশন</span>'
+  };
+  document.getElementById('pageTitle').innerHTML = titles[page] || page;
+  if (page === 'daily') generateReport();
+  if (page === 'products') renderProductTable();
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'settings') { loadSettingsFields(); applyProfilePic(); }
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('saleTab').style.display = tab === 'saleTab' ? 'block' : 'none';
+  document.getElementById('returnTab').style.display = tab === 'returnTab' ? 'block' : 'none';
+}
+
+// ===== DATE =====
+function todayStr() {
+  return new Date().toISOString().split('T')[0];
+}
+
+function updateDate() {
+  const d = new Date();
+  const opts = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+  document.getElementById('currentDate').textContent = d.toLocaleDateString('bn-BD', opts);
+}
+
+// ===== MODAL =====
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  if (id === 'addStockModal') {
+    initColorRows();
+    document.getElementById('stockInDate').value = todayStr();
+  }
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => {
+    if (e.target === m) m.classList.remove('open');
+  });
+});
+
+// stockUpdateModal backdrop click
+document.addEventListener('click', e => {
+  const su = document.getElementById('stockUpdateModal');
+  if (su && e.target === su) su.classList.remove('open');
+});
+
+// ===== COLOR ROWS =====
+let colorRowCount = 0;
+const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', '36', '38', '40', '42', '44', '6', '7', '8', '9', '10', '11', 'ফ্রি-সাইজ'];
+
+function initColorRows() {
+  colorRowCount = 0;
+  document.getElementById('colorRows').innerHTML = '';
+  addColorRow();
+}
+
+function addColorRow() {
+  colorRowCount++;
+  const id = colorRowCount;
+  const div = document.createElement('div');
+  div.className = 'matrix-row';
+  div.id = 'colorRow' + id;
+  div.style.marginBottom = '12px';
+  div.innerHTML = `
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
+      <input type="text" class="form-control" style="width:120px" placeholder="কালারের নাম" id="colorName${id}">
+      <input type="color" style="width:38px;height:34px;border:1.5px solid var(--border);border-radius:4px;cursor:pointer;padding:2px" id="colorPicker${id}" value="#E74C3C">
+      <button onclick="document.getElementById('colorRow${id}').remove()" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:16px;padding:0 4px"><i class="fas fa-times-circle"></i></button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;" id="sizeInputs${id}">
+      ${SIZES.slice(0,7).map(sz => `
+        <div class="matrix-input">
+          <span style="font-size:10px;color:var(--text-muted);min-width:30px;text-align:center">${sz}</span>
+          <input type="number" min="0" value="0" id="sz_${id}_${sz.replace(/ /g,'_')}" style="width:55px;padding:5px 6px;border:1.5px solid var(--border);border-radius:4px;font-size:12px;text-align:center;font-family:inherit">
+        </div>
+      `).join('')}
+    </div>
+    <details style="margin-top:6px">
+      <summary style="font-size:11px;color:var(--primary);cursor:pointer">আরো সাইজ দেখুন</summary>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px" id="sizeInputsExtra${id}">
+        ${SIZES.slice(7).map(sz => `
+          <div class="matrix-input">
+            <span style="font-size:10px;color:var(--text-muted);min-width:30px;text-align:center">${sz}</span>
+            <input type="number" min="0" value="0" id="sz_${id}_${sz.replace(/ /g,'_')}" style="width:55px;padding:5px 6px;border:1.5px solid var(--border);border-radius:4px;font-size:12px;text-align:center;font-family:inherit">
+          </div>
+        `).join('')}
+      </div>
+    </details>
+  `;
+  document.getElementById('colorRows').appendChild(div);
+}
+
+// ===== SAVE STOCK =====
+function saveStock() {
+  const code = document.getElementById('prodCode').value.trim();
+  const name = document.getElementById('prodName').value.trim();
+  const price = parseFloat(document.getElementById('prodPrice').value) || 0;
+  const category = document.getElementById('prodCategory').value.trim();
+  const stockInDate = document.getElementById('stockInDate').value || todayStr();
+
+  if (!code || !name) {
+    showToast('কোড ও নাম দেওয়া আবশ্যক!', 'error');
+    return;
+  }
+
+  // Check if product exists
+  let existing = DB.products.find(p => p.code === code);
+  const colorData = [];
+
+  for (let i = 1; i <= colorRowCount; i++) {
+    const row = document.getElementById('colorRow' + i);
+    if (!row) continue;
+    const colorName = document.getElementById('colorName' + i)?.value.trim();
+    const colorHex = document.getElementById('colorPicker' + i)?.value || '#888';
+    if (!colorName) continue;
+
+    const sizes = {};
+    SIZES.forEach(sz => {
+      const key = sz.replace(/ /g, '_');
+      const val = parseInt(document.getElementById(`sz_${i}_${key}`)?.value) || 0;
+      if (val > 0) sizes[sz] = val;
+    });
+    colorData.push({ name: colorName, hex: colorHex, sizes });
+  }
+
+  if (colorData.length === 0) {
+    showToast('অন্তত একটি কালার যোগ করুন!', 'error');
+    return;
+  }
+
+  // Build history entry
+  const historyEntry = {
+    id: Date.now(),
+    productCode: code,
+    productName: name,
+    stockInDate,
+    addedAt: new Date().toISOString(),
+    colors: colorData,
+    type: existing ? 'update' : 'new'
+  };
+  DB.stockHistory.push(historyEntry);
+
+  if (existing) {
+    existing.price = price || existing.price;
+    existing.category = category || existing.category;
+    colorData.forEach(newC => {
+      const ec = existing.colors.find(c => c.name === newC.name);
+      if (ec) {
+        Object.entries(newC.sizes).forEach(([sz, qty]) => {
+          ec.sizes[sz] = (ec.sizes[sz] || 0) + qty;
+        });
+      } else {
+        existing.colors.push(newC);
+      }
+    });
+    showToast(`"${name}" এর স্টক আপডেট হয়েছে! তারিখ: ${stockInDate}`, 'success');
+  } else {
+    DB.products.push({
+      id: Date.now(),
+      code, name, price, category,
+      colors: colorData,
+      addedAt: new Date().toISOString(),
+      stockInDate
+    });
+    showToast(`"${name}" স্টকে যোগ হয়েছে! তারিখ: ${stockInDate}`, 'success');
+  }
+
+  saveDB();
+  closeModal('addStockModal');
+  renderStockTable();
+  refreshDashboardStats();
+}
+
+// ===== RENDER STOCK TABLE =====
+function renderStockTable(filter = '') {
+  const tbody = document.getElementById('stockTable');
+  const filtered = DB.products.filter(p =>
+    !filter || p.name.includes(filter) || p.code.includes(filter)
+  );
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><i class="fas fa-boxes-stacked"></i><p>কোনো স্টক নেই</p></div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(p => {
+    const total = getTotalStock(p);
+    const stockVal = total * p.price;
+    const colorTags = p.colors.map(c =>
+      `<span class="color-tag"><span class="color-dot" style="background:${c.hex}"></span>${c.name}</span>`
+    ).join('');
+
+    return `<tr>
+      <td><div class="product-cell">
+        <div class="product-thumb"><i class="fas fa-box"></i></div>
+        <div><div class="product-name">${p.name}</div><div class="product-code">${p.category || 'সাধারণ'}</div></div>
+      </div></td>
+      <td><code style="background:var(--bg);padding:2px 8px;border-radius:4px;font-size:12px">${p.code}</code></td>
+      <td><div class="color-tags">${colorTags}</div></td>
+      <td><strong style="font-size:15px;font-family:'Inter',sans-serif">${total}</strong> <span style="color:var(--text-muted);font-size:11px">পিস</span></td>
+      <td><span class="text-primary font-bold">৳ ${p.price.toLocaleString()}</span></td>
+      <td><span style="font-weight:600">৳ ${stockVal.toLocaleString()}</span></td>
+      <td>
+        <button class="btn btn-outline btn-sm" onclick="openStockUpdateModal('${p.code}')"><i class="fas fa-pen-to-square"></i> স্টক এডিট</button>
+        <button class="btn btn-danger btn-sm" style="margin-left:4px" onclick="deleteProduct('${p.code}')"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+let currentUpdateCode = '';
+
+function openStockUpdateModal(code) {
+  const p = DB.products.find(x => x.code === code);
+  if (!p) return;
+  currentUpdateCode = code;
+
+  const history = DB.stockHistory.filter(h => h.productCode === code).slice(-5).reverse();
+
+  let body = `
+    <div style="background:linear-gradient(135deg,rgba(232,56,13,0.06),rgba(232,56,13,0.02));border-radius:8px;padding:14px;margin-bottom:16px;border-left:4px solid var(--primary)">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:16px;font-weight:700;color:var(--text)">${p.name}</div>
+          <code style="font-size:12px;color:var(--text-muted)">${p.code}</code>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:2px">মোট স্টক</div>
+            <div style="font-size:22px;font-weight:800;font-family:'Inter',sans-serif;color:var(--primary)">${getTotalStock(p)} <span style="font-size:13px;font-weight:500">পিস</span></div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:2px">মূল্য/পিস</div>
+            <input type="number" id="updatePrice" value="${p.price}" style="width:100px;padding:6px 10px;border:2px solid var(--border);border-radius:6px;font-size:14px;font-weight:600;font-family:inherit;color:var(--text);text-align:center" placeholder="মূল্য">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stock In Date -->
+    <div class="total-stock-edit-box" style="margin-bottom:14px">
+      <h4><i class="fas fa-calendar-check"></i> স্টক আপডেট তারিখ</h4>
+      <div class="stock-date-row">
+        <label><i class="fas fa-calendar-alt" style="color:var(--primary)"></i> নতুন স্টক রিসিভ তারিখ:</label>
+        <input type="date" class="form-control" id="updateStockDate" value="${todayStr()}" style="width:180px">
+        <span style="font-size:12px;color:var(--text-muted)">— কোন তারিখে নতুন স্টক ঢুকেছে</span>
+      </div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:6px">
+      <i class="fas fa-table" style="color:var(--primary)"></i> কালার ও সাইজ অনুযায়ী স্টক এডিট করুন
+    </h4>
+    <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px">
+      <i class="fas fa-info-circle" style="color:var(--info)"></i> 
+      "বর্তমান" কলামে আপনি নিজে সংখ্যা পরিবর্তন করতে পারবেন। "যোগ করুন" কলামে নতুন ঢোকা স্টক লিখুন।
+    </p>
+    <table class="stock-update-table">
+      <thead>
+        <tr>
+          <th>কালার</th>
+          <th>সাইজ</th>
+          <th>বর্তমান স্টক (এডিটযোগ্য)</th>
+          <th>নতুন যোগ করুন</th>
+          <th>মোট হবে</th>
+        </tr>
+      </thead>
+      <tbody id="updateStockRows">
+  `;
+
+  p.colors.forEach(c => {
+    Object.entries(c.sizes).forEach(([sz, qty]) => {
+      body += `
+        <tr data-color="${c.name}" data-size="${sz}" data-hex="${c.hex}">
+          <td>
+            <span class="color-tag">
+              <span class="color-dot" style="background:${c.hex}"></span>
+              <b>${c.name}</b>
+            </span>
+          </td>
+          <td><span class="badge badge-info">${sz}</span></td>
+          <td>
+            <input type="number" min="0" value="${qty}" 
+              class="update-current-input"
+              data-color="${c.name}" data-size="${sz}"
+              onchange="calcUpdateTotal(this)" 
+              style="width:75px;padding:6px 8px;border:2px solid var(--border);border-radius:6px;font-size:13px;text-align:center;font-family:inherit;font-weight:600">
+          </td>
+          <td>
+            <input type="number" min="0" value="0"
+              class="update-add-input"
+              data-color="${c.name}" data-size="${sz}"
+              onchange="calcUpdateTotal(this)"
+              style="width:75px;padding:6px 8px;border:2px solid var(--success);border-radius:6px;font-size:13px;text-align:center;font-family:inherit;color:var(--success);font-weight:600">
+          </td>
+          <td>
+            <span class="current-stock-badge" id="totalBadge_${c.name.replace(/ /g,'_')}_${sz}">${qty}</span>
+          </td>
+        </tr>
+      `;
+    });
+  });
+
+  body += `</tbody></table>`;
+
+  // Stock History Section
+  if (history.length > 0) {
+    body += `
+      <div style="margin-top:20px;border-top:1px solid var(--border);padding-top:16px">
+        <h4 style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:6px">
+          <i class="fas fa-history" style="color:var(--primary)"></i> স্টক আপডেট ইতিহাস
+        </h4>
+    `;
+    history.forEach(h => {
+      const d = new Date(h.addedAt);
+      const dStr = h.stockInDate || d.toISOString().split('T')[0];
+      body += `
+        <div class="stock-history-item">
+          <div class="history-icon"><i class="fas fa-box-open"></i></div>
+          <div class="history-info">
+            <div class="hi-title">${h.type === 'new' ? '✅ নতুন স্টক যোগ' : '🔄 স্টক আপডেট'}</div>
+            <div class="hi-sub">
+              ${h.colors.map(c => `${c.name}: ${Object.entries(c.sizes).map(([s,q])=>`${s}=${q}`).join(', ')}`).join(' | ')}
+            </div>
+          </div>
+          <div class="history-date">
+            <div style="font-weight:600;color:var(--primary)">${dStr}</div>
+            <div>${d.toLocaleTimeString('bn-BD', {hour:'2-digit',minute:'2-digit'})}</div>
+          </div>
+        </div>
+      `;
+    });
+    body += `</div>`;
+  }
+
+  document.getElementById('stockUpdateBody').innerHTML = body;
+  document.getElementById('stockUpdateModal').classList.add('open');
+}
+
+function calcUpdateTotal(input) {
+  const color = input.dataset.color;
+  const size = input.dataset.size;
+  const row = input.closest('tr');
+  const curInput = row.querySelector('.update-current-input');
+  const addInput = row.querySelector('.update-add-input');
+  const cur = parseInt(curInput.value) || 0;
+  const add = parseInt(addInput.value) || 0;
+  const badge = document.getElementById(`totalBadge_${color.replace(/ /g,'_')}_${size}`);
+  if (badge) badge.textContent = cur + add;
+}
+
+function saveStockUpdate() {
+  const p = DB.products.find(x => x.code === currentUpdateCode);
+  if (!p) return;
+
+  const newPrice = parseFloat(document.getElementById('updatePrice').value) || p.price;
+  const updateDate = document.getElementById('updateStockDate').value || todayStr();
+  p.price = newPrice;
+
+  const rows = document.querySelectorAll('#updateStockRows tr');
+  const historyEntry = {
+    id: Date.now(),
+    productCode: p.code,
+    productName: p.name,
+    stockInDate: updateDate,
+    addedAt: new Date().toISOString(),
+    colors: [],
+    type: 'update'
+  };
+
+  rows.forEach(row => {
+    const color = row.dataset.color;
+    const size = row.dataset.size;
+    const hex = row.dataset.hex;
+    const curInput = row.querySelector('.update-current-input');
+    const addInput = row.querySelector('.update-add-input');
+    if (!curInput) return;
+
+    const cur = parseInt(curInput.value) || 0;
+    const add = parseInt(addInput.value) || 0;
+    const newTotal = cur + add;
+
+    const c = p.colors.find(x => x.name === color);
+    if (c) c.sizes[size] = newTotal;
+
+    // Build history
+    let hc = historyEntry.colors.find(x => x.name === color);
+    if (!hc) { hc = { name: color, hex, sizes: {} }; historyEntry.colors.push(hc); }
+    if (add > 0) hc.sizes[size] = add;
+  });
+
+  if (historyEntry.colors.some(c => Object.keys(c.sizes).length > 0)) {
+    DB.stockHistory.push(historyEntry);
+  }
+
+  saveDB();
+  closeModal('stockUpdateModal');
+  renderStockTable();
+  refreshDashboardStats();
+  showToast(`"${p.name}" স্টক আপডেট সংরক্ষিত! তারিখ: ${updateDate}`, 'success');
+}
+
+function deleteProduct(code) {
+  if (!confirm('এই প্রোডাক্ট মুছতে চান?')) return;
+  DB.products = DB.products.filter(p => p.code !== code);
+  saveDB();
+  renderStockTable();
+  refreshDashboardStats();
+  showToast('প্রোডাক্ট মুছে ফেলা হয়েছে', 'error');
+}
+
+function filterStock() {
+  renderStockTable(document.getElementById('stockSearch').value.trim());
+}
+
+function getTotalStock(product) {
+  return product.colors.reduce((total, c) =>
+    total + Object.values(c.sizes).reduce((a, b) => a + b, 0), 0
+  );
+}
+
+// ===== SALE MODAL =====
+let currentSaleType = 'sale';
+
+function openSaleModal(type) {
+  currentSaleType = type;
+  const title = document.getElementById('saleModalTitle');
+  const btn = document.getElementById('saleSubmitBtn');
+  if (type === 'sale') {
+    title.innerHTML = '<i class="fas fa-cart-shopping"></i> নতুন সেল রেকর্ড করুন';
+    btn.className = 'btn btn-success';
+    btn.innerHTML = '<i class="fas fa-check"></i> সেল নিশ্চিত করুন';
+  } else {
+    title.innerHTML = '<i class="fas fa-undo"></i> রিটার্ন রেকর্ড করুন';
+    btn.className = 'btn btn-warning';
+    btn.innerHTML = '<i class="fas fa-undo"></i> রিটার্ন নিশ্চিত করুন';
+  }
+
+  const sel = document.getElementById('saleProduct');
+  sel.innerHTML = '<option value="">প্রোডাক্ট বেছে নিন</option>';
+  DB.products.forEach(p => {
+    sel.innerHTML += `<option value="${p.code}">${p.name} (${p.code})</option>`;
+  });
+  document.getElementById('saleColor').innerHTML = '<option value="">কালার বেছে নিন</option>';
+  document.getElementById('saleSize').innerHTML = '<option value="">সাইজ বেছে নিন</option>';
+  document.getElementById('saleQty').value = '';
+  document.getElementById('saleNote').value = '';
+  document.getElementById('salePreview').style.display = 'none';
+  openModal('saleModal');
+}
+
+function loadSaleOptions() {
+  const code = document.getElementById('saleProduct').value;
+  const p = DB.products.find(x => x.code === code);
+  const colorSel = document.getElementById('saleColor');
+  colorSel.innerHTML = '<option value="">কালার বেছে নিন</option>';
+  document.getElementById('saleSize').innerHTML = '<option value="">সাইজ বেছে নিন</option>';
+  if (!p) return;
+  p.colors.forEach(c => {
+    colorSel.innerHTML += `<option value="${c.name}">${c.name}</option>`;
+  });
+}
+
+function loadSizesForColor() {
+  const code = document.getElementById('saleProduct').value;
+  const colorName = document.getElementById('saleColor').value;
+  const p = DB.products.find(x => x.code === code);
+  const sizeSel = document.getElementById('saleSize');
+  sizeSel.innerHTML = '<option value="">সাইজ বেছে নিন</option>';
+  if (!p || !colorName) return;
+  const c = p.colors.find(x => x.name === colorName);
+  if (!c) return;
+  Object.entries(c.sizes).forEach(([sz, qty]) => {
+    sizeSel.innerHTML += `<option value="${sz}">${sz} (স্টক: ${qty})</option>`;
+  });
+  updateSalePreview();
+}
+
+['saleProduct', 'saleColor', 'saleSize', 'saleQty'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('change', updateSalePreview);
+});
+
+function updateSalePreview() {
+  const code = document.getElementById('saleProduct').value;
+  const color = document.getElementById('saleColor').value;
+  const size = document.getElementById('saleSize').value;
+  const qty = parseInt(document.getElementById('saleQty').value) || 0;
+  const p = DB.products.find(x => x.code === code);
+  if (!p || !color || !size || !qty) {
+    document.getElementById('salePreview').style.display = 'none';
+    return;
+  }
+  const total = p.price * qty;
+  document.getElementById('previewText').innerHTML =
+    `<b>${p.name}</b> | ${color} | সাইজ: ${size} | ${qty} পিস × ৳${p.price} = <b style="color:var(--primary)">৳${total.toLocaleString()}</b>`;
+  document.getElementById('salePreview').style.display = 'block';
+}
+
+function saveSaleReturn() {
+  const code = document.getElementById('saleProduct').value;
+  const color = document.getElementById('saleColor').value;
+  const size = document.getElementById('saleSize').value;
+  const qty = parseInt(document.getElementById('saleQty').value) || 0;
+  const note = document.getElementById('saleNote').value.trim();
+
+  if (!code || !color || !size || !qty) {
+    showToast('সব তথ্য পূরণ করুন!', 'error');
+    return;
+  }
+
+  const p = DB.products.find(x => x.code === code);
+  if (!p) { showToast('প্রোডাক্ট পাওয়া যায়নি!', 'error'); return; }
+
+  const c = p.colors.find(x => x.name === color);
+  if (!c || !c.sizes[size]) { showToast('এই কালার/সাইজ পাওয়া যায়নি!', 'error'); return; }
+
+  if (currentSaleType === 'sale') {
+    if (c.sizes[size] < qty) {
+      showToast(`স্টক কম! বর্তমান স্টক: ${c.sizes[size]} পিস`, 'error');
+      return;
+    }
+    c.sizes[size] -= qty;
+    DB.sales.push({
+      id: Date.now(), productCode: code, productName: p.name,
+      color, size, qty, price: p.price, total: p.price * qty,
+      note, date: new Date().toISOString()
+    });
+    showToast(`${qty} পিস সেল রেকর্ড হয়েছে! মোট: ৳${(p.price * qty).toLocaleString()}`, 'success');
+  } else {
+    c.sizes[size] += qty;
+    DB.returns.push({
+      id: Date.now(), productCode: code, productName: p.name,
+      color, size, qty, price: p.price, total: p.price * qty,
+      note, date: new Date().toISOString()
+    });
+    showToast(`${qty} পিস রিটার্ন রেকর্ড হয়েছে!`, 'success');
+  }
+
+  saveDB();
+  closeModal('saleModal');
+  renderSaleTables();
+  refreshDashboardStats();
+}
+
+// ===== RENDER SALES/RETURNS =====
+function renderSaleTables() {
+  const today = todayStr();
+  renderTxTable('saleTable', DB.sales.filter(s => s.date.startsWith(today)));
+  renderTxTable('returnTable', DB.returns.filter(s => s.date.startsWith(today)));
+}
+
+function renderTxTable(tbodyId, data) {
+  const tbody = document.getElementById(tbodyId);
+  if (!data.length) {
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><i class="fas fa-inbox"></i><p>কোনো রেকর্ড নেই</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = [...data].reverse().map(s => `
+    <tr>
+      <td style="color:var(--text-muted);font-size:12px">${new Date(s.date).toLocaleTimeString('bn-BD', {hour:'2-digit',minute:'2-digit'})}</td>
+      <td><div class="product-cell">
+        <div class="product-thumb" style="width:28px;height:28px;font-size:12px"><i class="fas fa-box"></i></div>
+        <div><div class="product-name">${s.productName}</div><code style="font-size:10px;color:var(--text-muted)">${s.productCode}</code></div>
+      </div></td>
+      <td><span class="color-tag"><span class="color-dot" style="background:${getColorHex(s.color)}"></span>${s.color}</span></td>
+      <td><span class="badge badge-info">${s.size}</span></td>
+      <td><strong>${s.qty}</strong> পিস</td>
+      <td>৳ ${s.price.toLocaleString()}</td>
+      <td><strong class="text-primary">৳ ${s.total.toLocaleString()}</strong></td>
+    </tr>
+  `).join('');
+}
+
+// ===== DASHBOARD =====
+function refreshDashboardStats() {
+  const today = todayStr();
+  const todaySales = DB.sales.filter(s => s.date.startsWith(today));
+  const todayReturns = DB.returns.filter(s => s.date.startsWith(today));
+
+  const totalStock = DB.products.reduce((sum, p) => sum + getTotalStock(p), 0);
+  const soldQty = todaySales.reduce((sum, s) => sum + s.qty, 0);
+  const returnQty = todayReturns.reduce((sum, s) => sum + s.qty, 0);
+  const revenue = todaySales.reduce((sum, s) => sum + s.total, 0) - todayReturns.reduce((sum, s) => sum + s.total, 0);
+
+  document.getElementById('statStock').textContent = totalStock.toLocaleString();
+  document.getElementById('statTotalQty').textContent = DB.products.length + ' প্রোডাক্ট';
+  document.getElementById('statSold').textContent = soldQty;
+  document.getElementById('statReturn').textContent = returnQty;
+  document.getElementById('statRevenue').textContent = '৳ ' + revenue.toLocaleString();
+
+  renderRecentActivity();
+}
+
+function renderRecentActivity() {
+  const all = [
+    ...DB.sales.map(s => ({...s, type: 'sale'})),
+    ...DB.returns.map(s => ({...s, type: 'return'}))
+  ].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 8);
+
+  const tbody = document.getElementById('recentTable');
+  if (!all.length) {
+    tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><i class="fas fa-inbox"></i><p>কোনো কার্যক্রম নেই</p><button class="btn btn-primary btn-sm" onclick="openSaleModal('sale')">প্রথম সেল যোগ করুন</button></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = all.map(s => `
+    <tr>
+      <td style="font-size:12px;color:var(--text-muted)">${new Date(s.date).toLocaleString('bn-BD', {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</td>
+      <td><b>${s.productName}</b><br><code style="font-size:10px">${s.productCode}</code></td>
+      <td><span class="color-tag"><span class="color-dot" style="background:${getColorHex(s.color)}"></span>${s.color}</span> <span class="badge badge-info" style="margin-left:4px">${s.size}</span></td>
+      <td>${s.qty} পিস</td>
+      <td>${s.type === 'sale' ? '<span class="badge badge-success"><i class="fas fa-arrow-up"></i> সেল</span>' : '<span class="badge badge-warning"><i class="fas fa-arrow-down"></i> রিটার্ন</span>'}</td>
+      <td class="${s.type==='sale'?'text-success':'text-danger'} font-bold">৳ ${s.total.toLocaleString()}</td>
+    </tr>
+  `).join('');
+}
+
+// ===== DAILY REPORT =====
+function generateReport() {
+  const date = document.getElementById('reportDate').value || todayStr();
+  const daySales = DB.sales.filter(s => s.date.startsWith(date));
+  const dayReturns = DB.returns.filter(s => s.date.startsWith(date));
+
+  const soldQty = daySales.reduce((s, x) => s + x.qty, 0);
+  const soldAmt = daySales.reduce((s, x) => s + x.total, 0);
+  const returnQty = dayReturns.reduce((s, x) => s + x.qty, 0);
+  const returnAmt = dayReturns.reduce((s, x) => s + x.total, 0);
+  const net = soldAmt - returnAmt;
+  const netQty = soldQty - returnQty;
+
+  document.getElementById('rptSale').textContent = soldQty + ' পিস';
+  document.getElementById('rptSaleAmt').textContent = '৳ ' + soldAmt.toLocaleString();
+  document.getElementById('rptReturn').textContent = returnQty + ' পিস';
+  document.getElementById('rptReturnAmt').textContent = '৳ ' + returnAmt.toLocaleString();
+  document.getElementById('rptNet').textContent = '৳ ' + net.toLocaleString();
+  document.getElementById('rptNetPcs').textContent = netQty + ' পিস নিট';
+
+  // Color breakdown
+  const colorMap = {};
+  daySales.forEach(s => {
+    if (!colorMap[s.color]) colorMap[s.color] = { sold: 0, returned: 0 };
+    colorMap[s.color].sold += s.qty;
+  });
+  dayReturns.forEach(s => {
+    if (!colorMap[s.color]) colorMap[s.color] = { sold: 0, returned: 0 };
+    colorMap[s.color].returned += s.qty;
+  });
+
+  const colorDiv = document.getElementById('colorSaleReport');
+  if (Object.keys(colorMap).length === 0) {
+    colorDiv.innerHTML = '<div style="color:var(--text-muted);font-size:13px">কোনো ডেটা নেই</div>';
+  } else {
+    colorDiv.innerHTML = Object.entries(colorMap).map(([color, d]) => `
+      <div class="color-size-item">
+        <div class="csicon" style="background:${getColorHex(color)}">${color[0]}</div>
+        <div class="csinfo">
+          <span>${color}</span>
+          <b>${d.sold - d.returned}</b>
+          <span style="color:var(--success)">${d.sold} সেল</span>
+          ${d.returned ? `<span style="color:var(--danger)"> -${d.returned} রিটার্ন</span>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Size breakdown
+  const sizeMap = {};
+  daySales.forEach(s => {
+    if (!sizeMap[s.size]) sizeMap[s.size] = { sold: 0, returned: 0 };
+    sizeMap[s.size].sold += s.qty;
+  });
+  dayReturns.forEach(s => {
+    if (!sizeMap[s.size]) sizeMap[s.size] = { sold: 0, returned: 0 };
+    sizeMap[s.size].returned += s.qty;
+  });
+
+  const sizeDiv = document.getElementById('sizeSaleReport');
+  if (Object.keys(sizeMap).length === 0) {
+    sizeDiv.innerHTML = '<div style="color:var(--text-muted);font-size:13px">কোনো ডেটা নেই</div>';
+  } else {
+    sizeDiv.innerHTML = Object.entries(sizeMap).map(([sz, d]) => `
+      <div class="color-size-item">
+        <div class="csicon" style="background:var(--primary)">${sz.substring(0,3)}</div>
+        <div class="csinfo">
+          <span>সাইজ ${sz}</span>
+          <b>${d.sold - d.returned}</b>
+          <span style="color:var(--success)">${d.sold} সেল</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Remaining stock
+  const remDiv = document.getElementById('remainingStockReport');
+  if (!DB.products.length) {
+    remDiv.innerHTML = '<div class="empty-state" style="padding:24px"><i class="fas fa-boxes-stacked"></i><p>স্টক নেই</p></div>';
+  } else {
+    remDiv.innerHTML = `<table style="width:100%;border-collapse:collapse">
+      <thead><tr>
+        <th style="text-align:left;padding:10px 14px;background:#f8f9fb;font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;border-bottom:1px solid var(--border)">প্রোডাক্ট</th>
+        <th style="text-align:left;padding:10px 14px;background:#f8f9fb;font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;border-bottom:1px solid var(--border)">কালার/সাইজ বিবরণ</th>
+        <th style="text-align:left;padding:10px 14px;background:#f8f9fb;font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;border-bottom:1px solid var(--border)">মোট বাকি</th>
+        <th style="text-align:left;padding:10px 14px;background:#f8f9fb;font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;border-bottom:1px solid var(--border)">মূল্য</th>
+      </tr></thead>
+      <tbody>
+        ${DB.products.map(p => {
+          const total = getTotalStock(p);
+          const colorDetail = p.colors.map(c => {
+            const szList = Object.entries(c.sizes).filter(([,v]) => v > 0).map(([sz,q]) => `${sz}:${q}`).join(', ');
+            return `<span class="color-tag"><span class="color-dot" style="background:${c.hex}"></span>${c.name} (${szList || '0'})</span>`;
+          }).join(' ');
+          return `<tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:10px 14px"><b>${p.name}</b><br><code style="font-size:11px">${p.code}</code></td>
+            <td style="padding:10px 14px"><div class="color-tags">${colorDetail}</div></td>
+            <td style="padding:10px 14px"><b style="font-size:16px;font-family:'Inter',sans-serif">${total}</b> পিস</td>
+            <td style="padding:10px 14px;color:var(--primary);font-weight:600">৳ ${(total * p.price).toLocaleString()}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+  }
+}
+
+// ===== PRODUCT TABLE =====
+function renderProductTable(filter = '') {
+  const tbody = document.getElementById('productTable');
+  const filtered = DB.products.filter(p =>
+    !filter || p.name.includes(filter) || p.code.includes(filter)
+  );
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state"><i class="fas fa-tags"></i><p>কোনো প্রোডাক্ট নেই</p></div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(p => {
+    const total = getTotalStock(p);
+    const sold = DB.sales.filter(s => s.productCode === p.code).reduce((sum, s) => sum + s.qty, 0);
+    const ret = DB.returns.filter(s => s.productCode === p.code).reduce((sum, s) => sum + s.qty, 0);
+    const colors = p.colors.map(c => `<span class="color-tag"><span class="color-dot" style="background:${c.hex}"></span>${c.name}</span>`).join('');
+    const sizes = [...new Set(p.colors.flatMap(c => Object.keys(c.sizes)))].map(s => `<span class="badge badge-info" style="margin:1px">${s}</span>`).join('');
+
+    return `<tr>
+      <td><div class="product-cell">
+        <div class="product-thumb"><i class="fas fa-box"></i></div>
+        <div><div class="product-name">${p.name}</div><div class="product-code">${p.category || 'সাধারণ'}</div></div>
+      </div></td>
+      <td><code style="background:var(--bg);padding:2px 8px;border-radius:4px;font-size:12px">${p.code}</code></td>
+      <td><div class="color-tags">${colors}</div></td>
+      <td><div class="color-tags">${sizes}</div></td>
+      <td class="text-primary font-bold">৳ ${p.price.toLocaleString()}</td>
+      <td><b>${total}</b></td>
+      <td class="text-success"><b>${sold}</b></td>
+      <td class="text-danger"><b>${ret}</b></td>
+      <td><b>${total}</b> <span style="font-size:11px;color:var(--text-muted)">পিস</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function filterProducts() {
+  renderProductTable(document.getElementById('productSearch').value.trim());
+}
+
+// ===== SETTINGS =====
+function updateCredentials() {
+  const newU = document.getElementById('newUsername').value.trim();
+  const curP = document.getElementById('currentPass').value;
+  const newP = document.getElementById('newPass').value;
+  const confP = document.getElementById('confirmPass').value;
+
+  if (curP !== DB.credentials.pass) {
+    showToast('বর্তমান পাসওয়ার্ড সঠিক নয়!', 'error'); return;
+  }
+  if (newP && newP !== confP) {
+    showToast('নতুন পাসওয়ার্ড মিলছে না!', 'error'); return;
+  }
+  if (newU) DB.credentials.user = newU;
+  if (newP) DB.credentials.pass = newP;
+  saveDB();
+  showToast('অ্যাকাউন্ট আপডেট হয়েছে!', 'success');
+  document.getElementById('sidebarUser').textContent = DB.profile.name || DB.credentials.user;
+}
+
+function saveBizInfo() {
+  DB.bizInfo.name = document.getElementById('bizName')?.value.trim() || DB.bizInfo.name;
+  DB.bizInfo.owner = document.getElementById('ownerName')?.value.trim() || DB.bizInfo.owner;
+  saveDB();
+  showToast('ব্যবসার তথ্য সংরক্ষিত হয়েছে!', 'success');
+}
+
+// ===== PROFILE SETTINGS =====
+function saveProfileInfo() {
+  DB.profile.name = document.getElementById('ownerNameField').value.trim() || DB.profile.name;
+  DB.bizInfo.name = document.getElementById('shopNameField').value.trim() || DB.bizInfo.name;
+  DB.bizInfo.phone = document.getElementById('shopPhoneField').value.trim();
+  DB.bizInfo.address = document.getElementById('shopAddressField').value.trim();
+  saveDB();
+  document.getElementById('sidebarUser').textContent = DB.profile.name;
+  document.getElementById('sidebarShopName').textContent = DB.bizInfo.name;
+  showToast('প্রোফাইল সংরক্ষিত হয়েছে!', 'success');
+}
+
+function uploadProfilePic(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    DB.profile.pic = e.target.result;
+    saveDB();
+    applyProfilePic();
+    showToast('প্রোফাইল ছবি আপলোড হয়েছে!', 'success');
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeProfilePic() {
+  DB.profile.pic = null;
+  saveDB();
+  applyProfilePic();
+  showToast('প্রোফাইল ছবি মুছে ফেলা হয়েছে', 'error');
+}
+
+function applyProfilePic() {
+  const pic = DB.profile.pic;
+  // Sidebar avatar
+  const avatarWrap = document.getElementById('sidebarAvatarWrap');
+  const avatarIcon = document.getElementById('sidebarAvatarIcon');
+  if (pic) {
+    let img = avatarWrap.querySelector('img');
+    if (!img) {
+      img = document.createElement('img');
+      avatarWrap.appendChild(img);
+    }
+    img.src = pic;
+    if (avatarIcon) avatarIcon.style.display = 'none';
+  } else {
+    const img = avatarWrap.querySelector('img');
+    if (img) img.remove();
+    if (avatarIcon) avatarIcon.style.display = '';
+  }
+  // Settings page preview
+  const preview = document.getElementById('profilePicPreview');
+  const pIcon = document.getElementById('profilePicIcon');
+  if (preview) {
+    let pImg = preview.querySelector('img');
+    if (pic) {
+      if (!pImg) {
+        pImg = document.createElement('img');
+        pImg.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:50%;position:absolute;inset:0';
+        preview.appendChild(pImg);
+      }
+      pImg.src = pic;
+      if (pIcon) pIcon.style.display = 'none';
+    } else {
+      if (pImg) pImg.remove();
+      if (pIcon) pIcon.style.display = '';
+    }
+  }
+}
+
+// ===== BRANDING =====
+function applyBranding() {
+  const b = DB.branding;
+  if (!b) return;
+  const nameEl = document.getElementById('sidebarAppName');
+  const subEl = document.getElementById('sidebarAppSub');
+  const iconEl = document.getElementById('sidebarLogoIcon');
+  if (nameEl) nameEl.textContent = b.appName || 'StockMaster';
+  if (subEl) subEl.textContent = b.appSub || 'Pro v2.0';
+  if (iconEl) iconEl.innerHTML = `<i class="fas ${b.logoIcon || 'fa-boxes-stacked'}"></i>`;
+  document.title = (b.appName || 'StockMaster') + ' — ইনভেন্টরি ম্যানেজমেন্ট';
+}
+
+function previewAppName() {
+  const name = document.getElementById('appNameInput').value || 'StockMaster';
+  const sub = document.getElementById('appSubInput').value || 'Pro v2.0';
+  const icon = (DB.branding && DB.branding.logoIcon) || 'fa-boxes-stacked';
+  document.getElementById('sidebarAppName').textContent = name;
+  document.getElementById('sidebarAppSub').textContent = sub;
+}
+
+function setLogoIcon(icon) {
+  if (!DB.branding) DB.branding = {};
+  DB.branding.logoIcon = icon;
+  document.getElementById('sidebarLogoIcon').innerHTML = `<i class="fas ${icon}"></i>`;
+  document.getElementById('logoPreviewIcon').className = `fas ${icon}`;
+}
+
+function saveAppBranding() {
+  if (!DB.branding) DB.branding = {};
+  DB.branding.appName = document.getElementById('appNameInput').value.trim() || 'StockMaster';
+  DB.branding.appSub = document.getElementById('appSubInput').value.trim() || 'Pro v2.0';
+  saveDB();
+  applyBranding();
+  showToast('লোগো ও নাম সংরক্ষিত হয়েছে!', 'success');
+}
+
+// ===== FONT SETTINGS =====
+let currentFontSize = 14;
+
+function applyFontSettings() {
+  const fs = DB.fontSettings;
+  if (!fs) return;
+  currentFontSize = fs.size || 14;
+  document.body.style.fontSize = currentFontSize + 'px';
+  document.body.style.fontFamily = `'${fs.family || 'Hind Siliguri'}', sans-serif`;
+  const disp = document.getElementById('fontSizeDisplay');
+  if (disp) disp.textContent = currentFontSize + 'px';
+  const sel = document.getElementById('fontSelector');
+  if (sel) sel.value = fs.family || 'Hind Siliguri';
+}
+
+function changeFont(family) {
+  if (!DB.fontSettings) DB.fontSettings = {};
+  DB.fontSettings.family = family;
+  document.body.style.fontFamily = `'${family}', sans-serif`;
+  saveDB();
+  showToast('ফন্ট পরিবর্তিত হয়েছে!', 'success');
+}
+
+function changeFontSize(delta) {
+  currentFontSize = Math.max(10, Math.min(22, currentFontSize + delta));
+  document.body.style.fontSize = currentFontSize + 'px';
+  if (!DB.fontSettings) DB.fontSettings = {};
+  DB.fontSettings.size = currentFontSize;
+  const disp = document.getElementById('fontSizeDisplay');
+  if (disp) disp.textContent = currentFontSize + 'px';
+  saveDB();
+}
+
+function resetFontSize() {
+  currentFontSize = 14;
+  document.body.style.fontSize = '14px';
+  if (DB.fontSettings) DB.fontSettings.size = 14;
+  const disp = document.getElementById('fontSizeDisplay');
+  if (disp) disp.textContent = '14px';
+  saveDB();
+  showToast('ফন্ট সাইজ রিসেট হয়েছে!', 'success');
+}
+
+function loadSettingsFields() {
+  // Profile
+  const ownerNameField = document.getElementById('ownerNameField');
+  const shopNameField = document.getElementById('shopNameField');
+  const shopPhoneField = document.getElementById('shopPhoneField');
+  const shopAddressField = document.getElementById('shopAddressField');
+  if (ownerNameField) ownerNameField.value = DB.profile.name || '';
+  if (shopNameField) shopNameField.value = DB.bizInfo.name || '';
+  if (shopPhoneField) shopPhoneField.value = DB.bizInfo.phone || '';
+  if (shopAddressField) shopAddressField.value = DB.bizInfo.address || '';
+  // Branding
+  const appNameInput = document.getElementById('appNameInput');
+  const appSubInput = document.getElementById('appSubInput');
+  if (appNameInput) appNameInput.value = DB.branding.appName || 'StockMaster';
+  if (appSubInput) appSubInput.value = DB.branding.appSub || 'Pro v2.0';
+  if (DB.branding && DB.branding.logoIcon) {
+    const logoPreviewIcon = document.getElementById('logoPreviewIcon');
+    if (logoPreviewIcon) logoPreviewIcon.className = `fas ${DB.branding.logoIcon}`;
+  }
+  // Font
+  const fontSelector = document.getElementById('fontSelector');
+  if (fontSelector && DB.fontSettings) fontSelector.value = DB.fontSettings.family || 'Hind Siliguri';
+  const fontSizeDisplay = document.getElementById('fontSizeDisplay');
+  if (fontSizeDisplay && DB.fontSettings) fontSizeDisplay.textContent = (DB.fontSettings.size || 14) + 'px';
+  // Theme
+  const currentTheme = DB.theme || 'light';
+  document.querySelectorAll('.theme-card').forEach(card => {
+    card.classList.remove('active-theme');
+    if (card.getAttribute('data-theme-val') === currentTheme) {
+      card.classList.add('active-theme');
+    }
+  });
+}
+
+// ===== GLOBAL CODE SEARCH =====
+function globalCodeSearchFn() {
+  const query = document.getElementById('globalCodeSearch').value.trim().toLowerCase();
+  const box = document.getElementById('searchResultBox');
+  if (!query) { box.classList.remove('visible'); return; }
+
+  const p = DB.products.find(x =>
+    x.code.toLowerCase().includes(query) || x.name.toLowerCase().includes(query)
+  );
+
+  if (!p) {
+    box.classList.add('visible');
+    document.getElementById('srTitle').textContent = 'কোনো প্রোডাক্ট পাওয়া যায়নি';
+    document.getElementById('srCode').textContent = query;
+    document.getElementById('srBody').innerHTML = `
+      <div style="text-align:center;padding:20px;color:var(--text-muted)">
+        <i class="fas fa-search" style="font-size:28px;opacity:0.3;display:block;margin-bottom:8px"></i>
+        <p>"${query}" কোডের কোনো প্রোডাক্ট নেই</p>
+      </div>
+    `;
+    return;
+  }
+
+  const total = getTotalStock(p);
+  document.getElementById('srTitle').textContent = p.name;
+  document.getElementById('srCode').textContent = `কোড: ${p.code} | মোট: ${total} পিস | মূল্য: ৳${p.price}`;
+
+  let html = `<div class="color-variation-grid">`;
+  p.colors.forEach(c => {
+    const colorTotal = Object.values(c.sizes).reduce((a,b)=>a+b,0);
+    html += `
+      <div class="color-variation-card">
+        <div class="cvh" style="background:${c.hex}">
+          <span style="width:10px;height:10px;background:rgba(255,255,255,0.4);border-radius:50%;display:inline-block"></span>
+          ${c.name}
+          <span style="margin-left:auto;font-size:11px;opacity:0.8">${colorTotal} পিস</span>
+        </div>
+        <div class="cvb">
+          ${Object.entries(c.sizes).map(([sz, qty]) => `
+            <span class="size-chip ${qty > 0 ? 'in-stock' : 'out-stock'}">
+              ${sz}: <b>${qty}</b>
+            </span>
+          `).join('')}
+          ${Object.keys(c.sizes).length === 0 ? '<span style="font-size:12px;color:var(--text-muted)">কোনো সাইজ নেই</span>' : ''}
+        </div>
+      </div>
+    `;
+  });
+  html += `</div>`;
+
+  if (p.stockInDate) {
+    html += `<div style="margin-top:10px;font-size:12px;color:var(--text-muted);padding:8px 10px;background:var(--bg);border-radius:6px;display:flex;align-items:center;gap:6px">
+      <i class="fas fa-calendar-check" style="color:var(--success)"></i>
+      সর্বশেষ স্টক রিসিভ: <b style="color:var(--text)">${p.stockInDate}</b>
+    </div>`;
+  }
+
+  document.getElementById('srBody').innerHTML = html;
+  box.classList.add('visible');
+}
+
+function clearAllData() {
+  if (!confirm('সব ডেটা মুছে ফেলতে চান? এটি পূর্বাবস্থায় ফেরানো যাবে না!')) return;
+  DB.products = []; DB.sales = []; DB.returns = [];
+  saveDB();
+  refreshAll();
+  showToast('সব ডেটা মুছে ফেলা হয়েছে', 'error');
+}
+
+function refreshAll() {
+  renderStockTable();
+  renderSaleTables();
+  refreshDashboardStats();
+  renderProductTable();
+}
+
+function renderDashboard() {
+  refreshDashboardStats();
+}
+
+// ===== TOAST =====
+function showToast(msg, type = 'success') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<i class="fas fa-${type==='success'?'check-circle':'times-circle'}" style="color:var(--${type==='success'?'success':'danger'})"></i> ${msg}`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3500);
+}
+
+// ===== AI CHAT =====
+function toggleAI() {
+  const win = document.getElementById('aiChatWindow');
+  win.classList.toggle('open');
+}
+
+function aiQuick(msg) {
+  document.getElementById('aiInput').value = msg;
+  sendAI();
+}
+
+function sendAI() {
+  const input = document.getElementById('aiInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+
+  addAIMsg(msg, 'user');
+  const loading = addAIMsg('<div class="loading-dot"><span></span><span></span><span></span></div>', 'bot');
+
+  setTimeout(() => {
+    loading.remove();
+    addAIMsg(processAICommand(msg), 'bot');
+  }, 800 + Math.random() * 400);
+}
+
+function addAIMsg(content, role) {
+  const msgs = document.getElementById('aiMessages');
+  const div = document.createElement('div');
+  div.className = `ai-msg ${role}`;
+  div.innerHTML = content;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return div;
+}
+
+function processAICommand(msg) {
+  const today = todayStr();
+  const todaySales = DB.sales.filter(s => s.date.startsWith(today));
+  const todayReturns = DB.returns.filter(s => s.date.startsWith(today));
+  const m = msg.toLowerCase();
+
+  // Today's report
+  if (m.includes('রিপোর্ট') || m.includes('সারসংক্ষেপ') || m.includes('আজকের')) {
+    const soldQty = todaySales.reduce((s, x) => s + x.qty, 0);
+    const soldAmt = todaySales.reduce((s, x) => s + x.total, 0);
+    const returnQty = todayReturns.reduce((s, x) => s + x.qty, 0);
+    const returnAmt = todayReturns.reduce((s, x) => s + x.total, 0);
+    return `📊 <b>আজকের রিপোর্ট</b><br><br>
+✅ সেল: <b>${soldQty} পিস</b> = ৳${soldAmt.toLocaleString()}<br>
+🔄 রিটার্ন: <b>${returnQty} পিস</b> = ৳${returnAmt.toLocaleString()}<br>
+💰 নিট রেভিনিউ: <b>৳${(soldAmt - returnAmt).toLocaleString()}</b><br>
+📦 মোট প্রোডাক্ট: ${DB.products.length}টি`;
+  }
+
+  // Total stock
+  if (m.includes('স্টক') && (m.includes('মোট') || m.includes('কত'))) {
+    const total = DB.products.reduce((s, p) => s + getTotalStock(p), 0);
+    const val = DB.products.reduce((s, p) => s + getTotalStock(p) * p.price, 0);
+    return `📦 <b>মোট স্টক:</b> <b>${total.toLocaleString()} পিস</b><br>💰 স্টক মূল্য: ৳${val.toLocaleString()}<br>🏷️ প্রোডাক্ট সংখ্যা: ${DB.products.length}টি`;
+  }
+
+  // Low stock
+  if (m.includes('কম') && m.includes('স্টক') || m.includes('শেষ')) {
+    const low = DB.products.filter(p => getTotalStock(p) < 10).map(p => `• ${p.name} (${p.code}): ${getTotalStock(p)} পিস`);
+    if (low.length === 0) return '✅ সকল প্রোডাক্টের পর্যাপ্ত স্টক আছে!';
+    return `⚠️ <b>কম স্টক প্রোডাক্ট:</b><br>${low.join('<br>')}`;
+  }
+
+  // Revenue
+  if (m.includes('রেভিনিউ') || m.includes('আয়') || m.includes('টাকা')) {
+    const soldAmt = todaySales.reduce((s, x) => s + x.total, 0);
+    const returnAmt = todayReturns.reduce((s, x) => s + x.total, 0);
+    return `💰 <b>আজকের রেভিনিউ</b><br><br>মোট সেল: ৳${soldAmt.toLocaleString()}<br>রিটার্ন কাটা: -৳${returnAmt.toLocaleString()}<br><b>নিট: ৳${(soldAmt - returnAmt).toLocaleString()}</b>`;
+  }
+
+  // Add product command
+  if (m.includes('নতুন') && (m.includes('প্রোডাক্ট') || m.includes('স্টক'))) {
+    openModal('addStockModal');
+    return '✅ স্টক যোগ করার ফর্ম খুলেছি! এখন আপনার প্রোডাক্টের তথ্য দিন।';
+  }
+
+  // New sale command
+  if (m.includes('সেল') && (m.includes('নতুন') || m.includes('যোগ'))) {
+    openSaleModal('sale');
+    return '✅ নতুন সেল ফর্ম খুলেছি!';
+  }
+
+  // Return command
+  if (m.includes('রিটার্ন') && (m.includes('নতুন') || m.includes('যোগ'))) {
+    openSaleModal('return');
+    return '✅ রিটার্ন ফর্ম খুলেছি!';
+  }
+
+  // Product list
+  if (m.includes('প্রোডাক্ট') && m.includes('লিস্ট')) {
+    if (!DB.products.length) return '📭 এখনো কোনো প্রোডাক্ট নেই।';
+    return `📋 <b>প্রোডাক্ট তালিকা:</b><br>${DB.products.map(p => `• ${p.name} (${p.code}) - ${getTotalStock(p)} পিস`).join('<br>')}`;
+  }
+
+  // Help
+  if (m.includes('সাহায্য') || m.includes('কি করতে') || m.includes('help')) {
+    return `🤖 <b>আমি কী করতে পারি:</b><br><br>
+📊 "আজকের রিপোর্ট" — দৈনিক সারসংক্ষেপ<br>
+📦 "মোট স্টক কত?" — স্টক সংখ্যা<br>
+⚠️ "কম স্টক কোথায়?" — স্বল্প স্টক<br>
+💰 "রেভিনিউ কত?" — আয়ের তথ্য<br>
+➕ "নতুন স্টক যোগ" — ফর্ম খুলুন<br>
+🛒 "নতুন সেল" — সেল রেকর্ড<br>
+🔄 "রিটার্ন যোগ" — রিটার্ন রেকর্ড`;
+  }
+
+  return `🤔 আমি বুঝতে পারিনি। নিচের কমান্ডগুলো ব্যবহার করুন:<br>
+• "আজকের রিপোর্ট"<br>
+• "মোট স্টক কত"<br>
+• "নতুন সেল যোগ"<br>
+• "সাহায্য"`;
+}
+
+// ===== PRINT =====
+function printReport() {
+  window.print();
+}
+
+// ===== THEME SYSTEM =====
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  DB.theme = theme;
+  saveDB();
+  // Update active state
+  document.querySelectorAll('.theme-card').forEach(card => {
+    card.classList.remove('active-theme');
+    if (card.getAttribute('data-theme-val') === theme) {
+      card.classList.add('active-theme');
+    }
+  });
+  showToast('থিম পরিবর্তন হয়েছে ✓', 'success');
+}
+
+function loadTheme() {
+  const theme = DB.theme || 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+  document.querySelectorAll('.theme-card').forEach(card => {
+    card.classList.remove('active-theme');
+    if (card.getAttribute('data-theme-val') === theme) {
+      card.classList.add('active-theme');
+    }
+  });
+}
+
+// ===== INIT =====
+loadDB();
+// Ensure new DB fields exist after load
+if (!DB.stockHistory) DB.stockHistory = [];
+if (!DB.profile) DB.profile = { pic: null, name: 'Admin' };
+if (!DB.branding) DB.branding = { appName: 'StockMaster', appSub: 'Pro v2.0', logoIcon: 'fa-boxes-stacked' };
+if (!DB.fontSettings) DB.fontSettings = { family: 'Hind Siliguri', size: 14 };
+if (!DB.theme) DB.theme = 'light';
+if (!DB.bizInfo.phone) DB.bizInfo.phone = '';
+if (!DB.bizInfo.address) DB.bizInfo.address = '';
+
+loadTheme();
+
+updateDate();
+setInterval(updateDate, 60000);
+
+// Load demo data with 0 stock and 0 price if empty
+if (!DB.products.length) {
+  DB.products = [
+    {
+      id: 1, code: 'SH-001', name: 'পলো শার্ট', category: 'পোশাক', price: 0,
+      colors: [
+        { name: 'লাল', hex: '#E74C3C', sizes: { 'S': 0, 'M': 0, 'L': 0, 'XL': 0 } },
+        { name: 'নীল', hex: '#2980B9', sizes: { 'S': 0, 'M': 0, 'L': 0, 'XL': 0 } },
+        { name: 'কালো', hex: '#2C3E50', sizes: { 'M': 0, 'L': 0, 'XL': 0 } }
+      ],
+      addedAt: new Date().toISOString(),
+      stockInDate: todayStr()
+    },
+    {
+      id: 2, code: 'PT-002', name: 'কটন প্যান্ট', category: 'পোশাক', price: 0,
+      colors: [
+        { name: 'কালো', hex: '#2C3E50', sizes: { '30': 0, '32': 0, '34': 0, '36': 0 } },
+        { name: 'নেভি', hex: '#1A237E', sizes: { '30': 0, '32': 0, '34': 0, '36': 0 } }
+      ],
+      addedAt: new Date().toISOString(),
+      stockInDate: todayStr()
+    }
+  ];
+  saveDB();
+}
+
+refreshAll();
+</script>
+</body>
+</html>
